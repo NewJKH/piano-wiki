@@ -114,6 +114,11 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `piano.max-placed` | 0 이상 | 0 | 서버 전체의 설치 피아노 한도. 0은 제한 없음 |
 | `piano.lock-idle-seconds` | 초 | 180 | 세워 둔 피아노에서 건반 입력이 없을 때 자리를 비우는 시간. 0은 끔 |
 | `piano.model-yaw-offset` | 0, 90, 180, 270 | 0 | 설치한 피아노 모델의 방향 보정. 반대로 보이면 180 |
+| `piano.sit` | true, false | true | 설치된 피아노를 우클릭하면 건반 앞 자리에 앉힘 |
+| `piano.camera` | orbit, fixed, off | orbit | 설치된 피아노를 연주하는 동안의 시점. orbit은 둘레를 돌고, fixed는 한 자리, off는 본인 시점 |
+| `piano.camera-radius` | 블록 | 7.0 | 시점이 피아노에서 떨어지는 거리. 블록에 막히면 줄어듦 |
+| `piano.camera-height` | 블록 | 3.5 | 피아노 바닥에서 잰 시점 높이 |
+| `piano.camera-seconds` | 초 | 20 | 피아노를 한 바퀴 도는 시간 |
 | `piano.anvils` | 목록 | [] | 피아노로 지정한 모루 위치. `/piano set`, `/piano unset`으로 관리 |
 
 ## stage
@@ -230,6 +235,11 @@ piano:
   max-placed: 0
   lock-idle-seconds: 180
   model-yaw-offset: 0
+  sit: true
+  camera: orbit
+  camera-radius: 7.0
+  camera-height: 3.5
+  camera-seconds: 20
   anvils: []
 stage:
   default-max-pianos: 0

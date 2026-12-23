@@ -14,6 +14,8 @@ Permissions `piano.place` and `piano.use` are required.
 
 `t` is middle C (C4).
 
+Step 4 seats the character at the keys and the view circles the piano.
+
 Step 7 removes the piano.
 The placeable item returns to the inventory.
 

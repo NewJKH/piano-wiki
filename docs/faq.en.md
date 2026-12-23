@@ -3,7 +3,7 @@
 ## The resource pack is not applied. The keyboard is not shown.
 
 The keyboard, the sounds and the piano model are all in the resource pack.
-Check that `Piano-resourcepack-0.23.2.zip` is applied on the client.
+Check that `Piano-resourcepack-0.23.5.zip` is applied on the client.
 The steps are in [Install](getting-started/install.en.md).
 
 ## The resource pack is not applied on a server with ItemsAdder.

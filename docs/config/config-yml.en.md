@@ -114,6 +114,11 @@ With `random` in `effect.low`, `effect.mid` or `effect.high`, that range gets a 
 | `piano.max-placed` | 0 or more | 0 | Limit of placed pianos on the whole server. 0 means no limit |
 | `piano.lock-idle-seconds` | seconds | 180 | Time without a key press after which a standing piano is freed. 0 means off |
 | `piano.model-yaw-offset` | 0, 90, 180, 270 | 0 | Direction correction of placed piano models. Use 180 if they face the wrong way |
+| `piano.sit` | true, false | true | Right-clicking a placed piano seats the player at the keys |
+| `piano.camera` | orbit, fixed, off | orbit | The view while playing a placed piano. orbit circles it, fixed stays in one spot, off keeps the player's own view |
+| `piano.camera-radius` | blocks | 7.0 | Distance of the view from the piano. Shorter when blocks are in the way |
+| `piano.camera-height` | blocks | 3.5 | Height of the view above the floor of the piano |
+| `piano.camera-seconds` | seconds | 20 | Time for one turn around the piano |
 | `piano.anvils` | list | [] | Locations of anvils marked as pianos. Managed with `/piano set`, `/piano unset` |
 
 ## stage
@@ -230,6 +235,11 @@ piano:
   max-placed: 0
   lock-idle-seconds: 180
   model-yaw-offset: 0
+  sit: true
+  camera: orbit
+  camera-radius: 7.0
+  camera-height: 3.5
+  camera-seconds: 20
   anvils: []
 stage:
   default-max-pianos: 0

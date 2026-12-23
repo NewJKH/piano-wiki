@@ -132,6 +132,32 @@ When `effect.notes` notes arrive within `effect.window-ms`, particles appear onc
 
 Inside a [stage](stages.en.md) the stage's effect replaces the player's effect.
 
+## On the screen
+
+| Place | Content |
+|---|---|
+| Three plates at the top | Sustain state, instrument, effect |
+| Plate in the middle | `Stage : stage name ( Player: count )` |
+| Keyboard | The key just pressed is drawn pressed |
+| Below the keyboard | Control key hints |
+
+- Outside a stage it reads `Stage : X`.
+- The count is the number of players who hear the piano.
+- On a stage it counts the players inside the stage.
+- Outside a stage it counts the players within 64 blocks.
+- The player at the piano is included.
+
+## Seat and view
+
+Right-clicking a placed piano seats the player at the keys.
+The view slowly circles the piano.
+Closing the screen stands the player up and returns the view.
+
+- While the view circles, the player sees a copy of their own character on the seat.
+- Other players see the real character.
+- `/piano`, the piano item and marked anvils do not seat the player.
+- The settings are `piano.sit` and `piano.camera` in [config.yml](config/config-yml.en.md).
+
 ## Piano lock
 
 A placed piano or a marked anvil is used by one player at a time.

@@ -3,7 +3,7 @@
 ## 리소스팩이 적용되지 않습니다. 건반이 보이지 않습니다.
 
 건반, 소리, 피아노 모델은 모두 리소스팩에 들어 있습니다.
-`Piano-resourcepack-0.23.2.zip`이 클라이언트에 적용되었는지 확인합니다.
+`Piano-resourcepack-0.23.5.zip`이 클라이언트에 적용되었는지 확인합니다.
 방법은 [설치](getting-started/install.ko.md)에 있습니다.
 
 ## ItemsAdder 서버에서 리소스팩이 적용되지 않습니다.
