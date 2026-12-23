@@ -4,19 +4,33 @@
 
 | Item | Value |
 |---|---|
-| Server | Paper 26.4.1 (verified on build 81) |
-| Java | 25 |
-| Client | Minecraft 26.4.1, no mod |
+| Server | Paper 1.21.4 to 26.4.1 |
+| Java | 21 or later |
+| Client | Same version as the server, no mod |
 | Plugin dependencies | None (ItemsAdder is optional) |
+
+## Supported versions
+
+The jar and the resource pack zip are the same files on every version.
+
+| Server | Status | Difference |
+|---|---|---|
+| Paper 26.4.1 | Verified in game | None |
+| Paper 1.21.10, 1.21.11 | Server start and commands verified | None |
+| Paper 1.21.5, 1.21.8 | Server start and commands verified | NPCs and the pianist's body copy are armour stands wearing the skin as a head |
+| Paper 1.21.4 | Server start and commands verified | As above, and the `firefly` effect uses the glow particle |
+| Paper 26.1.2 | Not verified | None |
+
+The screen and sound on 1.21.4 to 1.21.11 clients are not verified.
 
 ## Plugin
 
-1. Put `Piano-0.25.1.jar` in the server's `plugins` folder.
+1. Put `Piano-0.26.0.jar` in the server's `plugins` folder.
 2. Start the server.
 
 ## Resource pack
 
-The piano screen, the keys, the instrument sounds and the piano model are in the resource pack `Piano-resourcepack-0.25.1.zip`. The pack is also inside the plugin jar, and the plugin sends it to the players.
+The piano screen, the keys, the instrument sounds and the piano model are in the resource pack `Piano-resourcepack-0.26.0.zip`. The pack is also inside the plugin jar, and the plugin sends it to the players.
 
 `resource-pack.mode` sets how the pack is delivered. The default `auto` checks for ItemsAdder, Nexo and Oraxen in that order and merges into the pack of the installed one, and works as `send` when none is installed.
 

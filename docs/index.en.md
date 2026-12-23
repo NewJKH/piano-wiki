@@ -20,9 +20,9 @@ Piano is a Paper plugin that turns the anvil screen into an 88-key piano played 
 
 | Item | Value |
 |---|---|
-| Server | Paper 26.4.1 (verified on build 81) |
-| Java | 25 |
-| Client | Minecraft 26.4.1, no mod |
+| Server | Paper 1.21.4 to 26.4.1 |
+| Java | 21 or later |
+| Client | Same version as the server, no mod |
 | Plugin dependencies | None (ItemsAdder is optional) |
 
 ## Documentation
