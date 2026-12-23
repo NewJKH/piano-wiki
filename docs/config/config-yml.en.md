@@ -75,6 +75,7 @@ The effect for chords played outside a stage. With `random` in `effect.low`, `ef
 | `stage.default-max-pianos` | 0 or more | 0 | Piano limit of one stage when its `max-pianos` is `default`. 0 means no limit |
 | `stage.max-bars` | 10~1000 | 150 | Upper limit of light bars in the air at once on one stage |
 | `stage.max-ambient` | 100~5000 | 1200 | Upper limit of sparkles one stage makes per second |
+| `stage.max-ambient-per-player` | number | 300 | Upper limit of sparkles sent to one player per second |
 
 The options of each stage are in [Stage files](stages.en.md).
 

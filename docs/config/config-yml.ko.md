@@ -75,6 +75,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `stage.default-max-pianos` | 0 이상 | 0 | 무대의 `max-pianos`가 `default`일 때 적용되는 무대당 피아노 수 제한. 0은 무제한 |
 | `stage.max-bars` | 10~1000 | 150 | 무대 하나에 동시에 떠 있는 빛 막대 최대 개수 |
 | `stage.max-ambient` | 100~5000 | 1200 | 무대 하나가 1초에 만드는 반짝임 최대 개수 |
+| `stage.max-ambient-per-player` | 숫자 | 300 | 플레이어 한 명에게 1초에 보내는 반짝임 최대 개수 |
 
 무대별 옵션은 [무대 파일](stages.ko.md)에 있습니다.
 
