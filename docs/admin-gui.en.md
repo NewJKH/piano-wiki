@@ -1,28 +1,16 @@
 # Admin screen
 
-Open it with `/piano admin`, in game only.
-It needs the permission `piano.admin`.
-Changes on the screen apply at once and are saved to the same files as commands.
-Button names on this page are the `en_us` texts.
+The admin screen opens in game with `/piano admin` and requires `piano.admin`. Changed values are applied at once and saved to the same files as with commands.
 
 ## Click rules
 
-| Kind of entry | Left click | Right click | Shift+click |
-|---|---|---|---|
-| A choice | Next value | Previous value | |
-| A number | Up | Down | 5 times as much |
-| An on/off entry | Toggle | Toggle | |
+For a choice, a left click is the next value and a right click the previous value. For a number, a left click raises it and a right click lowers it, and Shift+click is 5 times as much. An on/off entry toggles on either click. Exceptions are in the table of each screen.
 
-Exceptions are in the table of each screen.
-Hovering over a button shows its description, the allowed values and the current value.
-A value does not leave its allowed range.
-The arrow "Back" returns to the previous screen.
+Hovering over a button shows its description, the allowed values and the current value. The arrow "Back" returns to the previous screen.
 
 ## Chat prompts
 
-Some buttons take a value from chat and the screen closes for the input.
-What you type is not posted to chat.
-Type `cancel` or `취소` to stop.
+The buttons below take a value from chat. The screen closes, and the input is not posted to chat. `cancel` or `취소` cancels the input.
 
 | Input | Button |
 |---|---|
@@ -33,8 +21,6 @@ Type `cancel` or `취소` to stop.
 | Name tag text | "Name tag text" on the NPC screen |
 
 ## First screen
-
-The screen is named "Piano admin".
 
 | Button | Action |
 |---|---|
@@ -54,18 +40,9 @@ The screen is named "Piano admin".
 
 ## Stage area wand
 
-Given by "New stage" and "Set the area again".
+The wand is given by "New stage" and "Set the area again". The left-clicked block is the first corner and the right-clicked block is the second. With both corners marked, the stage is created or its area is changed, the wand disappears and the screen of that stage opens.
 
-| Control | Action |
-|---|---|
-| Left click a block | Marks the first corner |
-| Right click a block | Marks the second corner |
-
-With both corners marked, the stage is created or its area is changed, the wand disappears and the screen of that stage opens.
-If the corners differ in height by less than 4 blocks, 8 blocks are added upward.
-Corners in different worlds have to be marked again.
-Blocks do not break while you hold the wand.
-Without a free inventory slot you do not get the wand.
+If the corners differ in height by less than 4 blocks, 8 blocks are added upward. Corners in different worlds reset the marking, and the wand is not given when the inventory has no free slot.
 
 ## Stage screen
 
@@ -128,6 +105,8 @@ Meanings and allowed values are in [NPC files](config/npcs.en.md).
 | Volume | `volume` | Left +10, right -10 (5~100) |
 | Loop | `loop` | Toggle |
 | Sit | `sit` | Toggle |
+| Piano search radius | `piano-search-radius` | Left +4, right -4 (1~64). Shift+click is default |
+| Return home | `return-home` | Toggle. Shift+click is default |
 | Skin | `skin` | Type a player name, a skin address or a texture value in chat. `-` is the default look |
 | Name tag | `nametag` | Left next, right previous (default, true, false) |
 | Name tag text | `nametag-text` | Type in chat. `-` is default |
@@ -138,14 +117,12 @@ Meanings and allowed values are in [NPC files](config/npcs.en.md).
 | Glow colour | `glow-color` | Left next colour, right previous colour. Includes default |
 | Item in hand | `hand` | Left click is the item in your hand. Right click is an empty hand. Shift+click is default |
 
-The format of a section range is `start end`, with values in seconds or min:sec such as `0:30 1:15`.
-Without the end the section runs to the end of the song.
-"(follows default)" comes after an appearance value that is `default`.
+A section range is the start and the end in seconds or min:sec, separated by a space, such as `0:30 1:15`. Without the end the section runs to the end of the song.
 
 | Button | Action |
 |---|---|
-| Move here | Moves the NPC to where you stand. In front of the placed piano you look at, if any |
-| Play / Stop | Starts or stops playing. Does not start without a song |
+| Move here | Changes the NPC's own spot to where you stand. In front of the placed piano you look at, if any |
+| Play / Stop | Starts or stops playing. Does not start without a song or without a free piano in the search radius |
 | Delete | Opens the confirm screen. "Delete" removes the NPC and its file |
 | File | Shows the file path. No click action |
 | Back | NPC list |
@@ -159,16 +136,11 @@ Without the end the section runs to the end of the song.
 | Stop test play | Stops the test play |
 | Back | First screen |
 
-Without songs a "No songs" notice is shown.
-Opened from "Song" on the NPC screen, the same list opens as "Choose a song".
-There a click on a song sets it as the song of that NPC and "Back" is the NPC screen.
+Opened from "Song" on the NPC screen, the same list opens as "Choose a song". There a click on a song sets it as the song of that NPC, and "Back" returns to the NPC screen.
 
 ## Settings
 
-This screen changes the keys of `config.yml` and saves each change to `config.yml` at once.
-The meanings are in [config.yml](config/config-yml.en.md).
-For numbers, left click goes up, right click goes down, Shift is 5 times as much.
-The range in brackets is what the screen allows.
+Changed values are saved to `config.yml` at once. The meanings of the keys are in [config.yml](config/config-yml.en.md). The range in brackets is what the screen allows.
 
 | Button | Key | Action |
 |---|---|---|
@@ -200,21 +172,34 @@ The range in brackets is what the screen allows.
 | NPC default glow colour | `npc.defaults.glow-color` | Left next, right previous |
 | Permission: piano.use to piano.bypass (14 buttons) | `permissions.use` to `permissions.bypass` | Left next, right previous (everyone, op, none) |
 
-A change to an NPC default applies at once to the look of every NPC.
-A change to a permission applies at once to players who are online.
+NPC defaults are applied at once to every NPC, and permissions are applied at once to players who are online.
 
 ## File-only settings
 
-These keys are not on the settings screen, so edit them in `config.yml` and run `/piano reload`.
+These keys are not on the settings screen. They are edited in `config.yml` and applied with `/piano reload`. `piano.anvils` is managed with `/piano set` and `/piano unset`.
 
 | Key |
 |---|
 | `general.language` |
 | `update.check` |
 | `update.notify-ops` |
+| `npc.invulnerable` |
+| `npc.piano-search-radius` |
+| `npc.return-home` |
 | `npc.defaults.nametag-text` |
 | `npc.defaults.hand` |
 | `auto.midi-max-kb` |
 | `auto.midi-max-notes` |
-
-`piano.anvils` is managed with `/piano set` and `/piano unset`.
+| `piano.sit` |
+| `piano.camera` |
+| `piano.camera-radius` |
+| `piano.camera-height` |
+| `piano.camera-seconds` |
+| `resource-pack.mode` |
+| `resource-pack.host` |
+| `resource-pack.port` |
+| `resource-pack.public-address` |
+| `resource-pack.url` |
+| `resource-pack.url-sha1` |
+| `resource-pack.required` |
+| `smp.join-notice` |

@@ -1,22 +1,16 @@
 # Piano
 
-Piano is a plugin for Paper servers.
-
-Players play an 88-key piano from the keyboard through the anvil screen.
-
-The screen, keys and sounds come from a resource pack.
-
-No client mod is needed.
+Piano is a Paper plugin that turns the anvil screen into an 88-key piano played from the keyboard. The screen, keys and sounds are in a resource pack, and no client mod is needed.
 
 ## Features
 
 | Feature | Details |
 |---|---|
-| Keys | 88 keys (A0–C8) through the anvil screen |
+| Keys | 88 keys (A0–C8) played on the anvil screen |
 | Instruments | 13 |
-| Chord effects | Particle effects on chords |
+| Chord effects | Particles shown when a chord is played |
 | Auto play | Plays MIDI files from the `songs` folder |
-| Stages | Light bars and chord effects inside a box area |
+| Stages | Light bars and chord effects inside a set area |
 | NPC pianists | Human-shaped NPCs that play songs |
 | Admin GUI | `/piano admin` |
 | Languages | 4 (`ko_kr`, `en_us`, `ja_jp`, `zh_cn`) |
@@ -50,6 +44,4 @@ No client mod is needed.
 
 ## Star Music Player
 
-More than 400 MIDI songs are available from Star Music Player.
-
-[Discord](https://discord.gg/zmVwZ4tj48)
+More than 400 MIDI songs for auto play are available on the Star Music Player [Discord](https://discord.gg/zmVwZ4tj48).

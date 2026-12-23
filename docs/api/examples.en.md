@@ -1,8 +1,6 @@
 # Examples
 
-Each example is a plugin with `depend: [Piano]` in `plugin.yml`.
-See [API getting started](getting-started.en.md) for the build setup.
-An example that uses a command needs that command registered in `plugin.yml`.
+Every example is a plugin with `depend: [Piano]` in `plugin.yml`, and the build setup is in [API getting started](getting-started.en.md). The commands of the examples are registered in `plugin.yml` as below.
 
 ```yaml
 name: PianoExamples
@@ -17,7 +15,7 @@ commands:
 
 ## Play a note
 
-Plays C, E and G in turn at the position of the player who runs `/pianonote`.
+`/pianonote` plays C, E and G at the player's position, 6 ticks apart.
 
 ```java
 package example;
@@ -50,7 +48,7 @@ public final class NoteExample extends JavaPlugin {
 
 ## Play a song for a player
 
-Plays `twinkle` for the player who runs `/playsong`.
+`/playsong` plays `twinkle` for that player, and running it again during playback stops the song.
 
 ```java
 package example;
@@ -88,7 +86,7 @@ public final class SongExample extends JavaPlugin {
 
 ## Create an NPC and make it play
 
-Creates the NPC `pianist` where `/makenpc` is run and makes it loop `twinkle`.
+`/makenpc` creates the NPC `pianist` at that spot, and it loops `twinkle` at the nearest free placed piano. An existing NPC of the same name is used instead, and `play()` returns `false` when no free piano is within the search radius.
 
 ```java
 package example;
@@ -133,7 +131,7 @@ public final class NpcExample extends JavaPlugin {
 
 ## Create a stage and set options
 
-Creates the stage `main` around the player who runs `/makestage` and sets its options.
+`/makestage` creates the stage `main` around the player and changes its options. The light bar position is moved to the player's position, and the effects are shown without sound.
 
 ```java
 package example;
@@ -186,7 +184,7 @@ public final class StageExample extends JavaPlugin {
 
 ## Intercept the stage chord event
 
-Blocks the chord effect of the stage `main` and shows action bar text to the players inside it.
+Cancels the chord effect of the stage `main` and shows the effect name and MIDI number on the action bar of the players inside the stage.
 
 ```java
 package example;
@@ -223,8 +221,7 @@ public final class ChordListener extends JavaPlugin implements Listener {
 
 ## Change an NPC's look
 
-`/npclook on` makes the NPC `pianist` glow and changes its name tag.
-`/npclook off` sets the values back to `npc.defaults`.
+`/npclook on` turns on the glow of the NPC `pianist` and changes its name tag, and `/npclook off` sets the values back to `npc.defaults`.
 
 ```java
 package example;

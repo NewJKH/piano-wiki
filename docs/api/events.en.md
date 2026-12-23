@@ -1,8 +1,6 @@
 # Events
 
-The package is `piano.api.event`.
-All of them are Bukkit events, received with `@EventHandler`.
-Events fire on the server main thread.
+The events are Bukkit events in the `piano.api.event` package and are received with an `@EventHandler` listener. All of them fire on the main thread.
 
 ## List
 
@@ -15,12 +13,11 @@ Events fire on the server main thread.
 | `PianoSongStopEvent` | After a song has ended or stopped | No |
 | `PianoStageChordEvent` | Just before a stage shows its chord effect | Yes |
 
-Cancellable events implement `Cancellable`, so use `isCancelled()` and `setCancelled(boolean)`.
+Cancellable events implement `Cancellable` and use `isCancelled()` and `setCancelled(boolean)`.
 
 ## PianoNoteEvent
 
-Fires for notes typed on the piano, played by a song, sent through the API, or played by an NPC.
-A cancelled note stays silent.
+Fires just before each note sounds: notes typed on the keys, played by a song, sent through the API, or played by an NPC. A cancelled note does not sound.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -28,13 +25,13 @@ A cancelled note stays silent.
 | `getMidi()` | `int` | MIDI note number, 21 (A0) to 108 (C8) |
 | `getInstrument()` | `String` | Instrument id, for example `grand` |
 | `getVelocity()` | `int` | Velocity, 1 to 127<br>Always 127 for notes typed on the piano |
-| `isSustain()` | `boolean` | `true` when the long ringing sample is used |
+| `isSustain()` | `boolean` | `true` for a long ringing note |
 | `getSource()` | `Source` | Where the note comes from |
 | `getNpc()` | `String` | Name of the NPC that plays the note<br>`null` when a player does<br>Since API version 2 |
 
 ### Source
 
-The `PianoNoteEvent.Source` enum.
+`PianoNoteEvent.Source` is the enum for where a note comes from, returned by `getSource()`.
 
 | Value | Description |
 |---|---|
@@ -45,14 +42,11 @@ The `PianoNoteEvent.Source` enum.
 
 ### Not fired for
 
-- Notes played with `PianoAPI.playNote(Location, ...)`
-- Notes of a song started with `PianoAPI.playSong(Location, ...)`
-- `PianoStage.playNote(...)`
+The event does not fire for notes with neither a player nor an NPC: notes played with `PianoAPI.playNote(Location, ...)`, notes of a song played with `PianoAPI.playSong(Location, ...)`, and `PianoStage.playNote(...)`.
 
 ## PianoOpenEvent
 
-Fires when the piano is opened by command, piano item, placed piano or API.
-A cancelled event keeps the piano closed.
+Fires however the piano is opened: command, piano item, placed piano, marked anvil or API. When cancelled, the piano does not open.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -60,7 +54,7 @@ A cancelled event keeps the piano closed.
 
 ## PianoCloseEvent
 
-Fires after the piano has closed and the inventory is back.
+Fires after the piano has closed and the inventory is restored.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -68,8 +62,7 @@ Fires after the piano has closed and the inventory is back.
 
 ## PianoSongStartEvent
 
-Fires for a song played for a player, a song at a fixed location, or a song played by an NPC.
-A cancelled song does not start.
+Fires just before a song starts: a song played for a player, a song at a fixed location, or a song played by an NPC. When cancelled, the song does not start. For an NPC's song the event fires after the NPC is seated at its piano, `getPlayer()` is `null` and `getLocation()` is the NPC's location. When cancelled, the NPC releases the piano.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -77,11 +70,9 @@ A cancelled song does not start.
 | `getLocation()` | `Location` | Fixed location, a copy<br>`null` for a song that follows a player |
 | `getSong()` | `String` | Song name |
 
-For an NPC's song the player is `null` and the location is where the NPC stands.
-
 ## PianoSongStopEvent
 
-Fires when a song has played to its end, is stopped, is replaced by another song, or its player leaves.
+Fires when a song has played to its end, is stopped, is replaced by another song, or its player leaves. `isFinished()` is `true` when it played to its end.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -92,9 +83,7 @@ Fires when a song has played to its end, is stopped, is replaced by another song
 
 ## PianoStageChordEvent
 
-Since API version 3.
-Fires when enough notes for a chord land together on a stage.
-A cancelled event shows no chord effect.
+Since API version 3. Fires when the chord condition is met on a stage, and when cancelled, the chord effect is not shown.
 
 | Method | Returns | Description |
 |---|---|---|
@@ -102,10 +91,7 @@ A cancelled event shows no chord effect.
 | `getEffect()` | `String` | Effect about to show<br>One of `sparkle`, `firework`, `beam`, `wave`, `flash` |
 | `getMidi()` | `int` | Average MIDI note of the chord |
 
-- When the stage's `chord-effect` is `random`, `getEffect()` is the effect that was picked.
-- The event does not fire when `chord-effect` is `none`.
-- Notes sent with `PianoStage.playNote(...)` count toward a chord.
-- `/piano stage test` does not fire this event.
+When `chord-effect` is `random`, `getEffect()` returns the effect that was picked, and when it is `none` the event does not fire. Notes sent with `PianoStage.playNote(...)` count toward a chord, and `/piano stage test` does not fire the event.
 
 ## Registering a listener
 

@@ -1,70 +1,18 @@
 # config.yml
 
-The path is `plugins/Piano/config.yml`.
-Every key has a comment in the server language that describes it.
+`plugins/Piano/config.yml` holds all settings of the plugin. An edited file is applied with `/piano reload`. Values changed by commands or on the `/piano admin` settings screen are applied at once and saved to this file.
 
 ## Applying changes
 
-Edit the file, then run `/piano reload` to apply it.
-Changes made with commands or on the `/piano admin` settings screen apply at once and are saved to the same file.
-
-| Situation | Result |
-|---|---|
-| Server start | File is read |
-| File edited, then `/piano reload` | Applied |
-| Change by command or on the `/piano admin` settings screen | Applied at once, saved to the same file |
-| Bad value | That key keeps its old value, console warning |
-
-The console warning for a bad value:
+Invalid values are rolled back and logged to the console as below. A negative number in a number key is also invalid, except in `piano.model-yaw-offset`, `npc.seat-offset` and `npc.defaults.nametag-height`.
 
 ```text
 config.yml: <key> value '…' is not valid, keeping '…'.
 ```
 
-These values are bad values.
-
-- Anything other than true/false in a true/false key
-- A non-number in a number key
-- A negative number in a number key (except `piano.model-yaw-offset`, `npc.seat-offset`, `npc.defaults.nametag-height`)
-- An unknown instrument, effect, colour or item name
-- Anything other than `everyone`, `op`, `none` in a `permissions` key
-
 ## Migration from the old format
 
-A `config.yml` from before 0.19.0 has flat keys without sections.
-The plugin moves these keys into sections once, on the first start, and keeps the original as `config.yml.bak`.
-An existing `config.yml.bak` is not overwritten.
-The old `server-name` key is removed.
-
-| Old name | New name |
-|---|---|
-| `give-item-on-join` | `general.give-item-on-join` |
-| `default-sound` | `play.default-sound` |
-| `default-effect` | `play.default-effect` |
-| `effect-size` | `effect.size` |
-| `effect-amount` | `effect.amount` |
-| `effect-low` | `effect.low` |
-| `effect-mid` | `effect.mid` |
-| `effect-high` | `effect.high` |
-| `effect-low-max` | `effect.low-max` |
-| `effect-high-min` | `effect.high-min` |
-| `effect-notes` | `effect.notes` |
-| `effect-window-ms` | `effect.window-ms` |
-| `auto-volume-min` | `auto.volume-min` |
-| `midi-max-kb` | `auto.midi-max-kb` |
-| `midi-max-notes` | `auto.midi-max-notes` |
-| `max-placed-pianos` | `piano.max-placed` |
-| `piano-lock-idle-seconds` | `piano.lock-idle-seconds` |
-| `model-yaw-offset` | `piano.model-yaw-offset` |
-| `anvils` | `piano.anvils` |
-| `stage-default-max-pianos` | `stage.default-max-pianos` |
-| `stage-max-bars` | `stage.max-bars` |
-| `stage-max-ambient` | `stage.max-ambient` |
-| `npc-seat-offset` | `npc.seat-offset` |
-| `itemsadder-export` | `resource-pack.itemsadder-export` |
-| `itemsadder-auto-zip` | `resource-pack.itemsadder-auto-zip` |
-| `smp-link` | `smp.link` |
-| `server-id` | `smp.server-id` |
+A `config.yml` from before 0.19.0 is converted to the section structure on server start, and the original is kept as `config.yml.bak`. Keys move under sections, for example `effect-size` becomes `effect.size`, and the old `server-name` key is removed.
 
 ## general
 
@@ -84,7 +32,7 @@ The language rules are in [Language files](lang.en.md).
 
 ## effect
 
-The effect for chords played outside a stage.
+The effect for chords played outside a stage. With `random` in `effect.low`, `effect.mid` or `effect.high`, that range gets a random effect for each chord.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -97,8 +45,6 @@ The effect for chords played outside a stage.
 | `effect.high` | effect name | sparkle | Effect of high chords with range |
 | `effect.low-max` | 0~127 | 51 (D#3) | A chord is low when its average MIDI number is at or below this |
 | `effect.high-min` | 0~127 | 76 (E5) | A chord is high when its average MIDI number is at or above this |
-
-With `random` in `effect.low`, `effect.mid` or `effect.high`, that range gets a random effect for each chord.
 
 ## auto
 
@@ -137,6 +83,9 @@ The options of each stage are in [Stage files](stages.en.md).
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `npc.seat-offset` | -2~2 | 0.0 | Height correction of a seated NPC (blocks) |
+| `npc.invulnerable` | true, false | true | NPCs take no damage, knockback, fire or leash |
+| `npc.piano-search-radius` | 1~64 | 16 | Radius in which an NPC looks for a placed piano to play (blocks). With no piano in the radius it does not play |
+| `npc.return-home` | true, false | false | The NPC returns to its own spot when playing ends |
 | `npc.defaults.nametag` | true, false | true | Name tag above the head |
 | `npc.defaults.nametag-text` | text | '{name}' | Text of the name tag. `{name}` is the NPC name |
 | `npc.defaults.nametag-height` | -1~3 | 0.3 | Height of the name tag above the head (blocks) |
@@ -146,9 +95,9 @@ The options of each stage are in [Stage files](stages.en.md).
 | `npc.defaults.glow-color` | white, yellow, gold, red, light_purple, dark_purple, blue, aqua, green, dark_green, gray, black and others | white | Colour of the glow |
 | `npc.defaults.hand` | item name | '' | Item in the hand. Example: `stick`. Empty means nothing |
 
-`npc.defaults` holds the appearance defaults of every NPC, and a key of the same name in an NPC file follows this value when it is `default`.
-Colour `nametag-text` with & codes such as `&a` or MiniMessage such as `<gold>`, and split lines with `\n`.
-The keys of each NPC are in [NPC files](npcs.en.md).
+`npc.piano-search-radius` and `npc.return-home` apply to NPCs whose `piano-search-radius` and `return-home` in the [NPC file](npcs.en.md) are `default`.
+
+`npc.defaults` holds the appearance defaults of every NPC and applies to NPCs whose key of the same name in the [NPC file](npcs.en.md) is `default`. Colours in `nametag-text` are & codes such as `&a` or MiniMessage tags such as `<gold>`, and `\n` breaks the line.
 
 ## resource-pack
 
@@ -166,13 +115,7 @@ The keys of each NPC are in [NPC files](npcs.en.md).
 
 ## permissions
 
-Sets who gets each permission by default.
-
-| Value | Who |
-|---|---|
-| `everyone` | Every player |
-| `op` | OPs |
-| `none` | Players given the permission by a permission plugin |
+Sets who holds each permission by default. `everyone` is every player, `op` is OPs, and `none` is only players granted the permission by a permission plugin. A changed value is applied at once to players who are online, and a value set in a permission plugin takes precedence.
 
 | Key | Default | Permission | Description |
 |---|---|---|---|
@@ -191,8 +134,6 @@ Sets who gets each permission by default.
 | `permissions.admin` | op | `piano.admin` | Admin screen and update notices |
 | `permissions.bypass` | none | `piano.bypass` | Open a piano someone else is playing |
 
-An applied change takes effect at once for players who are online.
-A permission plugin takes precedence over these defaults.
 The detailed rules are in [Permissions](../permissions.en.md).
 
 ## update
@@ -212,11 +153,7 @@ The behaviour is in [Updates](../updates.en.md).
 | `smp.join-notice` | everyone, op, off | everyone | Who gets the Discord notice in chat on join. op means OPs and players with `piano.admin` |
 | `smp.server-id` | generated | | Identifier made automatically. Do not change it |
 
-A player who joins gets the Star Music Player Discord notice once in chat, and only that player sees it.
-To turn the notice off, set `smp.join-notice` to `off` and run `/piano reload`.
-To show it only to OPs and players with `piano.admin`, set it to `op`.
-
-Over 400 music MIDI files are available from the Star Music Player Discord (<https://discord.gg/zmVwZ4tj48>).
+A player who joins gets the Star Music Player Discord notice once in chat, visible only to that player. `smp.join-notice` at `off` turns the notice off, and `op` shows it only to OPs and players with `piano.admin`; the change is applied with `/piano reload`. Over 400 music MIDI files are available from the Star Music Player Discord (<https://discord.gg/zmVwZ4tj48>).
 
 ## Full structure
 
@@ -257,6 +194,9 @@ stage:
   max-ambient: 1200
 npc:
   seat-offset: 0.0
+  invulnerable: true
+  piano-search-radius: 16.0
+  return-home: false
   defaults:
     nametag: true
     nametag-text: '{name}'

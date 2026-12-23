@@ -1,45 +1,20 @@
 # Stage files
 
-The path is `plugins/Piano/stages/<name>.yml`.
-One file is one stage, and the file name is the stage name.
-A name is 1 to 16 letters, digits or underscores.
-Changes made by command or on the `/piano admin` screen are saved to this file.
+Each stage is saved in one file, `plugins/Piano/stages/<name>.yml`, and the file name is the stage name. A name is 1–16 letters, digits or underscores. Values changed by commands or on the `/piano admin` screen are saved to this file as well.
 
 ## Applying changes
 
-The files are read when the server starts and when `/piano reload` is run.
-Changes made by command or on the `/piano admin` screen apply at once.
-
-| Situation | Result |
-|---|---|
-| File edited | Applied on the next `/piano reload` |
-| New file | Stage created on the next `/piano reload` |
-| File deleted | Stage removed on the next `/piano reload` |
-| Bad option value | That option keeps its old value, console warning |
-| Coordinate is not a whole number | Previous area kept, console warning |
-| File is not readable as YAML | Previous settings kept |
-| New file without the area keys | No stage created, console warning |
-
-Console lines:
-
-```text
-Stage main: applied the changes in the file.
-Stage main: created from the file.
-Stage main: the file was deleted, so the stage was removed.
-Stage main: height value 'x' does not fit; keeping '6'.
-```
+Edited, added and deleted files are applied with `/piano reload`, and only changed files are read again. A new file becomes a stage, and the stage of a deleted file is removed. Invalid values are rolled back and logged to the console. A file with a coordinate that is not a whole number, or one that fails YAML parsing, keeps its previous settings.
 
 ## Area
 
-Required when a new stage is created from a file.
+The area keys below are required when a stage is created from a file. Without them no stage is created, and it is logged to the console. The blocks of both corners are inside the area.
 
 | Key | Values | Description |
 |---|---|---|
 | `world` | world name | World of the stage |
 | `x1`, `y1`, `z1` | whole number | Block coordinates of the first corner |
 | `x2`, `y2`, `z2` | whole number | Block coordinates of the second corner |
-
-The blocks of both corners are inside the area.
 
 ## Light bar position
 
@@ -48,8 +23,7 @@ The blocks of both corners are inside the area.
 | `anchor.x`, `anchor.y`, `anchor.z` | number | Place the light bars rise from. The middle of the keyboard line |
 | `anchor.dx`, `anchor.dz` | number | Direction from low notes to high notes |
 
-Delete the `anchor` block to have the place chosen again automatically.
-The automatic place is above a piano placed in the stage, or the middle of the stage floor when there is no piano.
+With the `anchor` section deleted, the position is set again automatically: above a piano placed in the stage, or the middle of the stage floor when there is no piano.
 
 ## Options
 
@@ -73,8 +47,7 @@ The automatic place is above a piano placed in the stage, or the middle of the s
 | `ambient-style` | mixed, firefly, crit, glint | mixed | Style of the sparkles |
 | `max-pianos` | 0~1000, default | default | Piano limit inside the stage. 0 means no limit. default uses `stage.default-max-pianos` |
 
-`stage.default-max-pianos` is a key of [config.yml](config-yml.en.md).
-The behaviour of the options is in [Stages](../stages.en.md).
+`stage.default-max-pianos` is in [config.yml](config-yml.en.md), and the behaviour of each option is in [Stages](../stages.en.md).
 
 ## Example
 
@@ -117,5 +90,4 @@ max-pianos: default
 
 ## Old file
 
-A `stages.yml` from before 0.18.0 is moved to `stages/<name>.yml` on the first start, and the original is kept as `stages.yml.bak`.
-Nothing is moved when the `stages/` folder already exists.
+A `stages.yml` from before 0.18.0 is converted to `stages/<name>.yml` on server start, and the original is kept as `stages.yml.bak`. It is not converted when the `stages/` folder already exists.

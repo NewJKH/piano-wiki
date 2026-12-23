@@ -2,36 +2,15 @@
 
 ## songs folder
 
-Put `.mid` or `.midi` files in `plugins/Piano/songs/`.
-Run `/piano reload` in game and the MIDI files are added to the server.
-The `songs` folder is read when the server starts and when `/piano reload` is run.
-
-| Action | Result |
-|---|---|
-| File added | Converted and added to the song list |
-| File changed | Converted again |
-| File deleted | Removed from the song list |
-
-The only bundled song is `twinkle`, added only when the `songs` folder is first created.
+MIDI files (`.mid`, `.midi`) in the `plugins/Piano/songs` folder are added to the song list on `/piano reload`. A changed file is converted again, and a deleted file is removed from the list.
 
 ## Song names
 
-| Rule | Example |
-|---|---|
-| File name without the extension | `twinkle.mid` → `twinkle` |
-| Spaces become `_` | `my song.mid` → `my_song` |
-| Subfolders give `folder/name` | `songs/classic/twinkle.mid` → `classic/twinkle` |
-
-If two files give the same name, only one is registered.
+The song name is the file name without the extension: `twinkle.mid` becomes `twinkle`. Spaces become `_`, so `my song.mid` becomes `my_song`. A file in a subfolder is prefixed with the folder name, so `songs/classic/twinkle.mid` becomes `classic/twinkle`. Of two songs with the same name, only one is registered.
 
 ## Conversion rules
 
-- All tracks are merged into one.
-- The drum channel (10) is dropped.
-- Tempo changes are applied.
-- Notes played while the sustain pedal (CC64) is down and notes held for 0.6 seconds or more are long notes, and all others are short notes.
-- Notes outside the 88-key range (A0–C8) are moved by octaves into range.
-- Converted data is saved in `plugins/Piano/cache/`.
+All tracks are merged into one, the drum channel (10) is dropped, and notes outside the 88-key range (A0–C8) are moved by octaves into range. Notes played while the sustain pedal (CC64) is down and notes held for 0.6 seconds or more are long notes, and the rest are short notes.
 
 !!! warning
     MIDI files with SMPTE timing are not supported.
@@ -44,15 +23,7 @@ If two files give the same name, only one is registered.
 | `auto.midi-max-notes` | Note count | 30000 | Songs with more notes are not registered |
 | `auto.volume-min` | 0–1 | 0.12 | Volume of the softest note |
 
-A file that fails to convert is not registered and the console prints the reason on one line.
-The plugin does not retry until the file changes.
-
-| Failure reason |
-|---|
-| File too large |
-| No playable notes |
-| Too many notes |
-| Error while reading the MIDI |
+A file that fails to convert is not registered, and the reason is logged to the console. It is not converted again until the file changes. The reasons are: file too large, no playable notes, too many notes, MIDI read error.
 
 ## /piano auto
 
@@ -66,20 +37,8 @@ The plugin does not retry until the file changes.
 /piano auto twinkle
 ```
 
-The permission is `piano.auto`, and naming another player checks `piano.others`.
-
-- Sound plays at the player's position and follows the player.
-- The instrument and effect are the ones that player chose.
-- Starting a new song replaces the one that is playing.
-- With the piano screen closed the keys appear on the action bar, and with it open the pressed keys show on the screen.
-- Playback stops when the player quits.
-- MIDI velocity sets the volume.
+`piano.auto` is required, and naming another player checks `piano.others` instead. The sound follows the player and uses that player's instrument and effect, and the volume follows the MIDI velocity. A new song replaces the one that is playing, and playback stops when the player leaves the server.
 
 ## Melody and accompaniment
 
-Conversion marks each note as melody or accompaniment, and the parts of an [NPC](npcs.en.md) use this split.
-
-| Condition | Melody |
-|---|---|
-| Two or more tracks with enough difference in average pitch | The track with the highest average pitch |
-| Otherwise | The highest note at each moment (only at or above the song's median pitch) |
+Conversion marks each note as melody or accompaniment, and the parts of an [NPC](npcs.en.md) follow this split. With two or more tracks whose average pitches are 4 semitones or more apart, the track with the highest average is the melody. In other songs the highest note at each moment is the melody, and notes below the song's median pitch are accompaniment.

@@ -1,8 +1,6 @@
 # PianoAPI
 
-The `piano.api.PianoAPI` interface.
-See [API getting started](getting-started.en.md) for how to get it.
-Call every method on the server main thread.
+`piano.api.PianoAPI` is the interface for notes, songs, the piano screen, NPCs and stages. Every method must be called on the main thread, and how to get the instance is in [API getting started](getting-started.en.md).
 
 ## Values
 
@@ -17,17 +15,17 @@ Call every method on the server main thread.
 
 | Method | Returns | Description |
 |---|---|---|
-| `playNote(Player player, int midi, String instrument, int velocity, boolean sustain)` | `boolean` | Plays one note at the player's position<br>Fires `PianoNoteEvent` with source `API`<br>`instrument` `null` uses the player's instrument<br>`sustain` `true` uses the long ringing sample<br>`false` when the note or instrument is out of range<br>`false` when a listener cancels the event |
+| `playNote(Player player, int midi, String instrument, int velocity, boolean sustain)` | `boolean` | Plays one note at the player's position<br>Fires `PianoNoteEvent` with source `API`<br>`instrument` `null` uses the player's instrument<br>`sustain` `true` plays a long ringing note<br>`false` when the note or instrument is out of range<br>`false` when a listener cancels the event |
 | `playNote(Location location, int midi, String instrument, int velocity, boolean sustain)` | `boolean` | Plays one note at a location<br>No event<br>`instrument` `null` uses the server default<br>`false` when the note or instrument is out of range |
 | `instrumentOf(Player player)` | `String` | Instrument the player has chosen<br>Server default when none was chosen |
 | `setInstrument(Player player, String instrument)` | `boolean` | Sets and saves the player's instrument<br>`false` for an unknown id |
 | `session(Player player)` | `PianoSession` | Snapshot of the player's open piano<br>`null` when it is closed |
 
-A note that sounds inside a stage is heard only by players inside that stage.
+A note played inside a stage is heard only by players inside that stage.
 
 ### PianoSession
 
-A record whose values do not change after it is taken.
+The immutable record returned by `session(Player)`, a snapshot at the time of the call.
 
 ```java
 public record PianoSession(String instrument, String effect, int octave, boolean sustain) {}
@@ -50,7 +48,7 @@ public record PianoSession(String instrument, String effect, int octave, boolean
 | `playSong(Location location, String song, String instrument)` | `UUID` | Starts a song at a fixed location<br>`instrument` `null` uses the server default<br>Returns a handle for `stopSong(UUID)`<br>`null` when it did not start |
 | `stopSong(UUID handle)` | `boolean` | Stops a song started with `playSong(Location, String, String)`<br>`false` when it was not playing |
 
-Notes of a song at a fixed location do not fire `PianoNoteEvent`.
+A song at a fixed location does not fire `PianoNoteEvent`; only `PianoSongStartEvent` and `PianoSongStopEvent` fire.
 
 ## Pianos
 
@@ -62,27 +60,25 @@ Notes of a song at a fixed location do not fire `PianoNoteEvent`.
 
 ## NPCs
 
-Since API version 2.
-The methods of the NPC object are on [PianoNPC](npc.en.md).
+Since API version 2. The methods of the NPC object are in [PianoNPC](npc.en.md).
 
 | Method | Returns | Description |
 |---|---|---|
 | `npcs()` | `List<PianoNPC>` | Every piano NPC |
 | `npc(String name)` | `PianoNPC` | NPC with this name<br>`null` when none |
 | `createNpc(String name, Location location, String skin)` | `PianoNPC` | Creates an NPC at the location<br>The NPC faces the way the location faces<br>`name` is 1 to 16 Hangul syllables, letters, digits or underscores<br>`skin` is the player name whose skin to show, `null` for the default look<br>`null` when the name is taken or a value is not valid |
-| `playTogether(java.util.Collection<PianoNPC> npcs)` | `int` | Starts several NPCs on the same tick<br>Returns how many started |
+| `playTogether(java.util.Collection<PianoNPC> npcs)` | `int` | Sends several NPCs to their pianos and starts them on the same tick once the last one is seated<br>Returns how many took a free piano |
 
 ## Stages
 
-Since API version 3.
-The methods of the stage object are on [PianoStage](stage.en.md).
+Since API version 3. The methods of the stage object are in [PianoStage](stage.en.md).
 
 | Method | Returns | Description |
 |---|---|---|
 | `stages()` | `List<PianoStage>` | Every stage |
 | `stage(String name)` | `PianoStage` | Stage with this name<br>`null` when none |
 | `stageAt(Location location)` | `PianoStage` | Stage that holds the location<br>`null` when none |
-| `createStage(String name, Location corner1, Location corner2)` | `PianoStage` | Creates a stage between two corners in the same world<br>`name` is 1 to 16 letters, digits or underscores<br>A piano inside the stage becomes the place the bars of light rise from<br>`null` when the name is taken or a value is not valid |
+| `createStage(String name, Location corner1, Location corner2)` | `PianoStage` | Creates a stage between two corners in the same world<br>`name` is 1 to 16 letters, digits or underscores<br>The light bars rise above a piano inside the stage<br>`null` when the name is taken or a value is not valid |
 
 ## Info
 
@@ -95,4 +91,4 @@ The methods of the stage object are on [PianoStage](stage.en.md).
 | `songs()` | `List<String>` | Names of the songs that are ready to play, sorted |
 | `songLength(String song)` | `long` | Song length in milliseconds<br>`-1` when there is no such song |
 
-The constant `int API_VERSION = 4` is the API version of the jar used at compile time.
+The constant `int API_VERSION = 5` is the API version of the jar used at compile time, and `apiVersion()` returns the version installed on the server.

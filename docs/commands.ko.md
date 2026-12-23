@@ -1,6 +1,6 @@
 # 명령어
 
-모든 명령어는 `/piano`로 시작하고, `/piano`를 쓰려면 `piano.use` 권한이 필요합니다. 표의 권한 칸은 `piano.use`에 더해 추가로 확인하는 권한이며, `<>`는 필수 값이고 `[]`는 생략 가능한 값입니다. `[플레이어]`에 다른 플레이어를 적으면 그 명령어의 권한 대신 `piano.others`를 확인하는데, 자세한 규칙은 [권한](permissions.ko.md)에 있습니다.
+모든 명령어는 `/piano`로 시작하며, `piano.use` 권한이 필요합니다. 표의 권한 칸은 `piano.use`에 더해 검사하는 권한이고, `<>`는 필수 값, `[]`는 생략 가능한 값입니다. `[플레이어]`에 다른 플레이어를 적으면 그 명령어의 권한 대신 `piano.others`를 검사하며, 규칙은 [권한](permissions.ko.md)에 있습니다.
 
 ## 플레이어
 
@@ -31,7 +31,7 @@
 |---|---|---|
 | `/piano model [플레이어]` | `piano.place` | 설치용 피아노 아이템 지급. 다른 플레이어에게는 `piano.others`도 필요 |
 | `/piano place <월드> <x> <y> <z> [south\|west\|north\|east]` | `piano.place` | 좌표에 피아노 설치. 방향은 건반이 향하는 쪽. 기본 south. 콘솔과 커맨드 블록 가능 |
-| `/piano remove` | `piano.place` | 바라보는 설치 피아노 회수. 6블록 안 |
+| `/piano remove` | `piano.place` | 바라보는 설치 피아노 제거. 6블록 안. 아이템은 돌아오지 않음 |
 
 ## 모루
 
@@ -42,14 +42,14 @@
 
 ## NPC
 
-`/piano npc`만 입력하면 도움말이 나오며, 명령어별 동작은 [NPC](npcs.ko.md)에 있습니다.
+`/piano npc`만 입력하면 도움말이 표시되며, 명령어별 동작은 [NPC](npcs.ko.md)에 있습니다.
 
 | 명령어 | 권한 | 설명 |
 |---|---|---|
 | `/piano npc create <이름> [스킨]` | `piano.npc` | 내 위치에 NPC 생성. 설치된 피아노를 보고 있으면 그 앞 |
 | `/piano npc create <이름> <스킨\|-> <월드> <x> <y> <z> [방향]` | `piano.npc` | 좌표에 생성. 방향은 yaw 값. 콘솔 가능 |
 | `/piano npc remove <이름>` | `piano.npc` | 삭제 |
-| `/piano npc move <이름>` | `piano.npc` | 내 위치로 이동 |
+| `/piano npc move <이름>` | `piano.npc` | 원래 자리를 내 위치로 변경 |
 | `/piano npc sit <이름>` | `piano.npc` | 앉기, 서기 전환 |
 | `/piano npc list` | `piano.npc` | 목록 |
 | `/piano npc song <이름> <곡>` | `piano.npc` | 연주할 곡 |
@@ -59,13 +59,16 @@
 | `/piano npc effect <이름> <이펙트>` | `piano.npc` | 화음 이펙트 |
 | `/piano npc range <이름> <블록>` | `piano.npc` | 소리가 들리는 거리. 1~256 |
 | `/piano npc volume <이름> <5~100>` | `piano.npc` | 음량(%) |
-| `/piano npc play <이름...\|all>` | `piano.npc` | 연주 시작. 여럿이면 동시에 시작 |
+| `/piano npc play <이름...\|all>` | `piano.npc` | 가까운 빈 설치 피아노로 이동해 연주 시작. 여럿이면 동시에 시작 |
 | `/piano npc stop <이름...\|all>` | `piano.npc` | 연주 정지 |
 | `/piano npc loop <이름> [on\|off]` | `piano.npc` | 반복 연주. 값을 생략하면 전환 |
+| `/piano npc radius <이름> <블록\|default>` | `piano.npc` | 피아노 탐색 반경. 1~64 |
+| `/piano npc piano <이름> [clear]` | `piano.npc` | 바라보는 설치 피아노에 고정. clear는 해제 |
+| `/piano npc home <이름> [on\|off\|default]` | `piano.npc` | 연주 후 원래 자리로 복귀. 값을 생략하면 전환 |
 
 ## 무대
 
-`/piano stage`만 입력하면 도움말이 나오며, 옵션 이름과 값은 [무대 파일](config/stages.ko.md)에 있습니다.
+`/piano stage`만 입력하면 도움말이 표시되며, 옵션 이름과 값은 [무대 파일](config/stages.ko.md)에 있습니다.
 
 | 명령어 | 권한 | 설명 |
 |---|---|---|

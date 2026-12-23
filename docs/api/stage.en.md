@@ -1,11 +1,6 @@
 # PianoStage
 
-The `piano.api.PianoStage` interface.
-Since API version 3.
-Get one from `PianoAPI.stage(String)`, `PianoAPI.stageAt(Location)` or `PianoAPI.createStage(String, Location, Location)`.
-A stage is a box in the world.
-Changes are saved at once.
-Call every method on the server main thread.
+`piano.api.PianoStage` is the interface for one stage, since API version 3. It is obtained from `PianoAPI.stage(String)`, `PianoAPI.stageAt(Location)` or `PianoAPI.createStage(String, Location, Location)`. Changed values are saved at once, and every method must be called on the main thread.
 
 ## Methods
 
@@ -23,8 +18,7 @@ Call every method on the server main thread.
 
 ## Options
 
-Names for the `option` argument of `get` and `set`, with every value a string.
-See [Stages](../stages.en.md) for the meaning and default of each option.
+These are the names for the `option` argument of `get` and `set`, and numbers are also passed as strings. The behaviour and default of each option are in [Stages](../stages.en.md).
 
 | Option | Value | Description |
 |---|---|---|

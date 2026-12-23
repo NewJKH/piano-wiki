@@ -1,6 +1,6 @@
 # 예제
 
-아래 예제는 전부 `plugin.yml`에 `depend: [Piano]`를 넣은 플러그인을 기준으로 하고, 빌드 설정은 [API 시작하기](getting-started.ko.md) 문서에 있습니다. 명령어가 나오는 예제는 아래처럼 `plugin.yml`에 그 명령어를 등록해야 동작합니다.
+예제는 전부 `plugin.yml`에 `depend: [Piano]`를 넣은 플러그인 기준이며, 빌드 설정은 [API 시작하기](getting-started.ko.md)에 있습니다. 예제의 명령어는 아래처럼 `plugin.yml`에 등록합니다.
 
 ```yaml
 name: PianoExamples
@@ -15,7 +15,7 @@ commands:
 
 ## 음 하나 내기
 
-`/pianonote`를 입력하면 플레이어 위치에서 도, 미, 솔이 6틱 간격으로 차례로 나는 예제입니다.
+`/pianonote`를 입력하면 플레이어 위치에서 도, 미, 솔이 6틱 간격으로 납니다.
 
 ```java
 package example;
@@ -48,7 +48,7 @@ public final class NoteExample extends JavaPlugin {
 
 ## 플레이어에게 곡 재생하기
 
-`/playsong`을 입력하면 그 플레이어에게 `twinkle`이 재생되고, 재생 중에 다시 입력하면 멈추는 예제입니다.
+`/playsong`을 입력하면 그 플레이어에게 `twinkle`이 재생되며, 재생 중에 다시 입력하면 멈춥니다.
 
 ```java
 package example;
@@ -86,7 +86,7 @@ public final class SongExample extends JavaPlugin {
 
 ## NPC를 만들어 연주시키기
 
-`/makenpc`를 입력하면 그 자리에 `pianist` NPC가 생기고 `twinkle`을 반복 연주하는 예제이며, 같은 이름의 NPC가 이미 있으면 새로 만들지 않고 그 NPC를 씁니다.
+`/makenpc`를 입력하면 그 자리에 `pianist` NPC가 생성되어 가까운 빈 설치 피아노에서 `twinkle`을 반복 연주합니다. 같은 이름의 NPC가 있으면 그 NPC를 쓰며, 탐색 반경 안에 빈 피아노가 없으면 `play()`가 `false`를 반환합니다.
 
 ```java
 package example;
@@ -131,7 +131,7 @@ public final class NpcExample extends JavaPlugin {
 
 ## 무대를 만들고 옵션 바꾸기
 
-`/makestage`를 입력하면 플레이어 주변에 `main` 무대를 만들어 옵션을 바꾸고, 빛 막대 위치를 플레이어 자리로 옮긴 뒤 소리 없이 이펙트만 보여 주는 예제입니다.
+`/makestage`를 입력하면 플레이어 주변에 `main` 무대가 생성되고 옵션이 바뀝니다. 빛 막대 자리는 플레이어 위치로 옮겨지며, 소리 없이 이펙트만 표시됩니다.
 
 ```java
 package example;
@@ -184,7 +184,7 @@ public final class StageExample extends JavaPlugin {
 
 ## 무대 화음 이벤트 가로채기
 
-`main` 무대에서 화음이 나면 무대의 화음 이펙트를 취소하고, 대신 무대 안 플레이어에게 이펙트 이름과 MIDI 번호를 액션바로 띄우는 예제입니다.
+`main` 무대의 화음 이펙트를 취소하고, 무대 안 플레이어에게 이펙트 이름과 MIDI 번호를 액션바로 띄웁니다.
 
 ```java
 package example;
@@ -221,7 +221,7 @@ public final class ChordListener extends JavaPlugin implements Listener {
 
 ## NPC 겉모습 바꾸기
 
-`/npclook on`을 입력하면 `pianist` NPC에 발광이 켜지고 이름표가 바뀌며, `/npclook off`를 입력하면 값이 `npc.defaults`로 돌아가는 예제입니다.
+`/npclook on`은 `pianist` NPC의 발광을 켜고 이름표를 바꾸며, `/npclook off`는 값을 `npc.defaults`로 되돌립니다.
 
 ```java
 package example;

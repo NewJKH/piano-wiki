@@ -19,8 +19,7 @@
 | `piano.admin` | Admin screen `/piano admin`, stage area wand, update notices, `/piano debug` | op | `permissions.admin` |
 | `piano.bypass` | Open a piano another player or an NPC is using | none | `permissions.bypass` |
 
-Without `piano.use` no subcommand of `/piano` works.
-The piano item given on join checks `piano.use`.
+A player without `piano.use` cannot use any subcommand of `/piano` and does not receive the piano item given on join.
 
 ## The permissions section
 
@@ -44,25 +43,17 @@ permissions:
   bypass: none
 ```
 
-| Value | Who |
-|---|---|
-| `everyone` | Every player |
-| `op` | OPs |
-| `none` | Players given the permission by a permission plugin. Not given to OPs by default |
+There are three values. `everyone` is every player and `op` is OPs. `none` is only players granted the permission by a permission plugin, so OPs do not have it by default. Any other value is rolled back and logged to the console.
 
-The `permissions` section of `config.yml` is read when the server starts and when `/piano reload` is run.
-The values read apply at once to players who are online.
-The settings screen of the [admin screen](admin-gui.en.md) has a button for each permission, and a change made there applies at once.
-A value other than these three keeps the old value and the console shows a warning.
+An edit to `config.yml` is applied with `/piano reload`, at once to players who are online. A change made with the permission buttons of the [admin screen](admin-gui.en.md) is applied without a reload.
 
 ## Permission plugins
 
-A permission given to or taken from a player or group in a permission plugin takes precedence over the `permissions` defaults.
+A permission granted to or removed from a player or group in a permission plugin takes precedence over the `permissions` defaults.
 
 ## Commands on another player
 
-A name in the player position that is not your own name targets another player, and case is ignored.
-In that case `piano.others` is checked instead of the command's own permission, also from the console.
+A name in the player position that is not your own targets another player, and `piano.others` is checked instead of the command's own permission. Names are case-insensitive, and the same check applies from the console.
 
 | Command | Yourself | Another player |
 |---|---|---|
@@ -74,7 +65,7 @@ In that case `piano.others` is checked instead of the command's own permission, 
 | `item` | `piano.item` | `piano.others` |
 | `model` | `piano.place` | `piano.others` and `piano.place` |
 
-A refusal names the missing permission.
+Without the permission, the message names the required permission.
 
 ```text
 You do not have permission. (piano.others)
@@ -83,4 +74,4 @@ You do not have permission. (piano.others)
 ## Known limit
 
 !!! warning
-    The Space (sustain) and `[`, `]` (instrument) keys inside the piano screen do not check `piano.sustain` or `piano.sound`.
+    The Space (sustain) and `[`, `]` (instrument) keys inside the piano screen do not check `piano.sustain` or `piano.sound`. Right-clicking a marked anvil does not check `piano.use`.

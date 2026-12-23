@@ -1,17 +1,13 @@
 # PianoNPC
 
-The `piano.api.PianoNPC` interface.
-Since API version 2.
-Get one from `PianoAPI.npc(String)` or `PianoAPI.createNpc(String, Location, String)`.
-Changes are saved at once and survive restarts.
-Call every method on the server main thread.
+`piano.api.PianoNPC` is the interface for one piano NPC, since API version 2. It is obtained from `PianoAPI.npc(String)` or `PianoAPI.createNpc(String, Location, String)`. Changed values are saved at once, and every method must be called on the main thread.
 
 ## Methods
 
 | Method | Returns | Description |
 |---|---|---|
 | `getName()` | `String` | NPC name |
-| `getLocation()` | `Location` | Where the NPC stands, a copy |
+| `getLocation()` | `Location` | Where the NPC currently is, a copy<br>The seat at the piano after it has walked there |
 | `getSkin()` | `String` | Player name whose skin is shown<br>`null` for the default look |
 | `getSong()` | `String` | Song to play<br>`null` when none is set |
 | `setSong(String song)` | `boolean` | Sets the song<br>`false` when there is no such song<br>Restarts with the new song when it was playing |
@@ -30,7 +26,9 @@ Call every method on the server main thread.
 | `setEffect(String effect)` | `boolean` | Sets the effect<br>`false` for an unknown id |
 | `isLoop()` | `boolean` | Whether the song loops |
 | `setLoop(boolean loop)` | `void` | Turns looping on or off |
-| `play()` | `boolean` | Starts the song from the beginning of its part<br>`false` when no song is set<br>`false` when the song file is missing<br>`false` when a listener cancels the start |
+| `getPiano()` | `Location` | Centre of the placed piano the NPC holds<br>The pinned piano when it holds none<br>`null` when there is neither<br>Since API version 5 |
+| `setPiano(Location piano)` | `boolean` | Pins the NPC to the placed piano at that block<br>`null` removes the pin<br>`false` when no placed piano is at the block<br>Since API version 5 |
+| `play()` | `boolean` | Walks to a free placed piano within the search radius, sits down and plays from the beginning of its part<br>`false` when no song is set<br>`false` when the song file is missing<br>`false` when no free piano is in the radius |
 | `stop()` | `boolean` | Stops playing<br>`false` when it was not playing |
 | `isPlaying()` | `boolean` | `true` while playing |
 | `remove()` | `void` | Removes the NPC for good |
@@ -39,7 +37,7 @@ Call every method on the server main thread.
 
 ## Part
 
-The `PianoNPC.Part` enum.
+`PianoNPC.Part` is the enum for the part an NPC plays. `RANGE` is set only with `setPartRange(long, long)`.
 
 | Value | Description |
 |---|---|
@@ -50,7 +48,7 @@ The `PianoNPC.Part` enum.
 
 ## Appearance options
 
-Names for the `option` argument of `getLook` and `setLook`, with every value a string.
+These are the names for the `option` argument of `getLook` and `setLook`, and every value is a string. A successful `setLook` respawns the NPC entity.
 
 | Option | Value | Description |
 |---|---|---|
@@ -63,13 +61,11 @@ Names for the `option` argument of `getLook` and `setLook`, with every value a s
 | `glow-color` | Color name, for example `white`, `yellow`, `gold`, `red`, `aqua` | Glow color |
 | `hand` | Item name, empty string for an empty hand | Item held in the hand |
 
-`setLook` respawns the NPC.
-
 ## Example
 
 ```java
 PianoAPI piano = PianoAPI.get();
-if (piano == null || piano.apiVersion() < 4) return;
+if (piano == null || piano.apiVersion() < 5) return;
 
 PianoNPC npc = piano.createNpc("pianist", player.getLocation(), null);
 if (npc == null) return;
@@ -80,5 +76,7 @@ npc.setInstrument("felt");
 npc.setRange(32);
 npc.setLoop(true);
 npc.setLook("glow", "true");
-npc.play();
+if (!npc.play()) {
+    // No free placed piano within the search radius.
+}
 ```

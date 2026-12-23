@@ -1,21 +1,10 @@
 # Stages
 
-A stage is a box area in a world.
-Playing inside a stage uses the stage's effects instead of the player's effect.
-Sound made inside a stage is heard only by players inside it.
-
-| Item | Value |
-|---|---|
-| Permission | `piano.stage` (default OP) |
-| Storage | `plugins/Piano/stages/<name>.yml` |
-| Name | Letters, digits, underscore, 1–16 characters |
+A stage is a box area in a world. Playing inside it shows the stage's effects instead of the player's effect, and the sound is heard only by players inside the stage. Creating and editing stages requires `piano.stage` (default OP). A stage name is 1–16 letters, digits or underscores, and each stage is saved in one file, `plugins/Piano/stages/<name>.yml`.
 
 ## Effects
 
-- Each note raises a light bar above its key position, with low notes on the player's left.
-- A harder note makes a longer bar that rises higher.
-- A chord triggers the chord effect.
-- The bars rise above a placed piano inside the stage, or from the centre line of the stage floor when there is none.
+Each note played inside a stage raises a light bar above its key position. Lower notes rise further to the player's left, and a harder note makes a longer bar that rises higher. A chord also triggers the chord effect. The bars rise above a placed piano inside the stage, or from the centre line of the stage floor when there is none.
 
 ## Creating
 
@@ -33,18 +22,15 @@ If the two corners differ by less than 4 blocks in height, 8 blocks are added up
 /piano stage create <name> <radius>
 ```
 
-- The centre is the placed piano in view, or the nearest piano within 16 blocks when none is in view.
-- The radius is an integer from 2 to 64.
-- The box extends by the radius to the sides, front and back, and by the radius (at least 8) above the piano.
-- `/piano stage create <name>` without pos1 and pos2 uses radius 8.
+The stage is centred on the placed piano in view, or on the nearest piano within 16 blocks when none is in view. The radius is an integer from 2 to 64. The box extends by the radius to the sides, front and back, and by the radius (at least 8) above the piano. `/piano stage create <name>` without pos1 and pos2 uses radius 8.
 
 ### Coordinates
-
-Works from the console.
 
 ```text
 /piano stage create <name> <world> <x1> <y1> <z1> <x2> <y2> <z2>
 ```
+
+This form takes the world and the coordinates of two corners, and also runs from the console.
 
 ### GUI and wand
 
@@ -52,11 +38,10 @@ Works from the console.
 2. Click "Stages".
 3. Click "New stage".
 4. Type the stage name in chat.
-5. Left-click the first corner block with the wand.
+5. Left-click the first corner block with the wand you receive.
 6. Right-click the second corner block.
 
-The wand disappears when the stage is created.
-The wand is not given when the inventory has no free slot.
+The wand disappears when the stage is created. It is not given when the inventory has no free slot.
 
 ## Commands
 
@@ -93,20 +78,13 @@ The wand is not given when the inventory has no free slot.
 | `ambient` | on, off, playing | off | Sparkles that float regardless of chords |
 | `ambient-density` | 1–5 | 3 | Sparkle amount |
 | `ambient-style` | mixed, firefly, crit, glint | mixed | Sparkle type |
-| `max-pianos` | 0–1000, default | default | Pianos that can be placed inside the stage |
+| `max-pianos` | 0–1000, default | default | Limit on pianos placed inside the stage |
 
-| Value | Meaning |
-|---|---|
-| `color rainbow` | Rainbow by pitch |
-| `color part` | Melody yellow, accompaniment sky blue |
-| `color single` | One colour |
-| `ambient on` | While someone is inside the stage |
-| `ambient playing` | Only while playing, stops 5 seconds after the last note |
-| `who` | The excluded side gets the performer's own effect |
+With `color` at `rainbow` the bars are rainbow-coloured by pitch, with `part` the melody is yellow and the accompaniment sky blue, and with `single` they are one colour. With `ambient` at `on` sparkles float while someone is inside the stage, and with `playing` they float only during playing and stop 5 seconds after the last note. A performer on the side excluded by `who` gets their own effect instead of the stage effects.
 
 ## Chord effects
 
-The effect triggers when `chord-notes` notes arrive within `chord-ms`.
+The chord effect triggers when `chord-notes` notes arrive within `chord-ms`. Raising `intensity` increases the count of `firework` and `beam` and the particle amount of `wave` and `flash`.
 
 | Value | Contents |
 |---|---|
@@ -118,41 +96,24 @@ The effect triggers when `chord-notes` notes arrive within `chord-ms`.
 | `wave` | Coloured dust crossing the stage along the key line |
 | `flash` | Flash |
 
-`intensity` raises the count of `firework` and `beam` and the particle amount of `wave` and `flash`.
-
 ## Sparkle amount
 
-`ambient-density` applies to both the `sparkle` chord effect and the ambient sparkles.
-
-- The amount is proportional to the stage volume.
-- At `ambient-density` 3 the ambient sparkles are about 1 per second per 100 blocks of volume, and a chord starts at twice that.
-- Chord sparkles last about 2 seconds and fade during the last second.
-- Another chord during the sparkles only extends the time.
-- Sparkles appear only in air blocks inside the stage.
-- No sparkles are made when nobody is inside the stage.
+`ambient-density` applies to both the `sparkle` chord effect and the ambient sparkles, and the amount is proportional to the stage volume. Sparkles are reduced with this value and the caps below, and `/piano stage info <name>` shows the sparkle amount of that stage.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `stage.max-ambient` | 100–5000 | 1200 | Cap on sparkles one stage makes per second |
 | `stage.max-bars` | 10–1000 | 150 | Cap on light bars alive at once in one stage |
 
-`/piano stage info <name>` shows the calculated sparkle amount of that stage.
-
 ## Hearing and visibility
 
-| Position | Sound made inside the stage | Stage effects |
-|---|---|---|
-| Inside the stage | Same volume at any distance | Visible |
-| Outside the stage | Not heard | Not visible |
+Sound made inside a stage is heard by everyone inside the stage at the same volume at any distance, and is not heard outside. Stage effects are also visible only inside the stage. The rule applies to player playing, auto play and NPC playing, and the NPC `range` setting is not used inside a stage.
 
-- Being inside is decided by the position at the moment the sound plays.
-- The sound plays 1.5 blocks from the listener's head toward the piano.
-- The rule applies to player playing, auto play and NPC playing.
-- The NPC `range` setting is not used inside a stage.
-- The area includes the blocks of both corners.
-- Audience seats inside the area count as inside the stage.
+An audience area inside the stage area hears it too. The area includes the blocks of both corners.
 
 ## Piano limit
+
+A piano is not placed in a stage that has reached its limit.
 
 | Item | Values | Default | Description |
 |---|---|---|---|
@@ -160,14 +121,8 @@ The effect triggers when `chord-notes` notes arrive within `chord-ms`.
 | `stage.default-max-pianos` | 0 or more | 0 | Value used when `max-pianos` is `default`, 0 means no limit |
 | `piano.max-placed` | 0 or more | 0 | Server-wide limit, applied separately |
 
-A piano is not placed in a stage that has reached its limit.
-
 ## Light bar position
 
-- The position is set automatically when the stage is created.
-- `/piano stage anchor <name>` moves it to your position, with the low end on the left of your view direction.
-- Removing the piano the bars rose from sets the position again.
-- Deleting the `anchor` block in the stage file and running `/piano reload` sets the position automatically again.
+The light bar position is set automatically when the stage is created. `/piano stage anchor <name>` moves it to your position, with low notes on the left of your view direction. It is set automatically again when the `anchor` section is deleted from the stage file and `/piano reload` is run, or when the piano the bars rose from is removed.
 
-The stage file keys are in [stages](config/stages.en.md).
-Values edited in a stage file are read when the server starts and when `/piano reload` is run.
+The stage file keys are in [stages](config/stages.en.md). A stage file edited by hand is applied with `/piano reload`.

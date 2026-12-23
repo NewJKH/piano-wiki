@@ -1,58 +1,12 @@
 # Language files
 
-The path is `plugins/Piano/lang/<code>.yml`.
-Every text of the plugin comes from these files, including chat, the action bar, the admin screen, item names, console lines and the comments in config files.
-
-## Bundled languages
-
-| Code | Language | Note |
-|---|---|---|
-| `ko_kr` | Korean | |
-| `en_us` | English | |
-| `ja_jp` | Japanese | Machine-translated |
-| `zh_cn` | Simplified Chinese | Machine-translated |
-
-On server start, only language files missing from the `lang` folder are written, and existing files are not overwritten.
-The file name is the language code, and case is ignored.
-The encoding is UTF-8.
+Every text of the plugin comes from `plugins/Piano/lang/<code>.yml`: chat, the action bar, the admin screen, item names, console logs and the comments in config files. The bundled languages are Korean (`ko_kr`), English (`en_us`), Japanese (`ja_jp`) and Simplified Chinese (`zh_cn`); Japanese and Simplified Chinese are machine-translated. The file name is the language code, and the encoding is UTF-8.
 
 ## Choosing the language
 
-Set `general.language` in [config.yml](config-yml.en.md).
+The language is set in `general.language` in [config.yml](config-yml.en.md). With `auto` each player gets their client language, and with a language code every player and the console use that language.
 
-| Value | Result |
-|---|---|
-| `auto` | Each player's client language |
-| A language code | That language for every player and the console |
-
-## Lookup order
-
-Each text is looked up in this order, and the first one found is used.
-
-1. The player's client language (with a language code in `general.language`, that language)
-2. The nearest bundled language
-3. `en_us`
-4. `ko_kr`
-
-The nearest bundled language is chosen by the first two letters of the language code.
-
-| First two letters | Language read |
-|---|---|
-| `ko` | `ko_kr` |
-| `ja` | `ja_jp` |
-| `zh` | `zh_cn` |
-| Other | `en_us` |
-
-At each step the file in the `lang` folder is read first, and the text bundled in the plugin is read if the file lacks it.
-
-## Server language
-
-Console lines, replies to console commands and file comments use the server language.
-
-| `general.language` | Server language |
-|---|---|
-| A language code | That language |
-| `auto` | `ko_kr` when the server's Java default language is Korean, otherwise `en_us` |
+With `auto`, when no file matches the client language, the first two letters of the code decide: `ko` uses `ko_kr`, `ja` uses `ja_jp`, `zh` uses `zh_cn`, and any other code uses `en_us`. The server language, used for console logs, replies to console commands and file comments, is with `auto` `ko_kr` when the server's Java default language is Korean and `en_us` otherwise.
 
 ## Format
 
@@ -72,12 +26,11 @@ piano.model.lore:
 | Several lines | A list (`- '…'`) or `\n` inside the string |
 | The character `<` | A `<` that is not a tag is written `\<`. Example: `'<use>/piano sound \<name>'` |
 
-Tags inside a value that fills `{0}` are not parsed.
-Screen titles, console lines and file comments show the text without tags.
+Screen titles, console logs and file comments are output as text without tags, and colours are not applied.
 
 ## Shorthand tags
 
-Each is replaced by the MiniMessage below before parsing.
+Shorthand tags are replaced by the MiniMessage tags below before parsing. A title is wrapped as `<head>Title</head>`.
 
 | Shorthand tag | Replaced by | Use |
 |---|---|---|
@@ -92,43 +45,19 @@ Each is replaced by the MiniMessage below before parsing.
 | `<cmd>` | `<aqua>` | Command |
 | `<use>` | `<dark_gray> ▸ <aqua>` | Usage line |
 
-Wrap a title as `<head>Title</head>`.
-
 ## Applying changes
 
-Language files are read when the server starts and when `/piano reload` is run.
-Edited files, new files and deleted files are all applied by `/piano reload`.
-The console shows this line after a reload.
-
-```text
-Language files reloaded.
-```
+Edited, added and deleted language files are applied with `/piano reload`. A file that fails YAML parsing is not loaded: `lang/<file>: …` is logged to the console, and that language uses the built-in texts.
 
 ## Missing keys
 
-| Situation | Result |
-|---|---|
-| Key missing from the file | Text bundled in the plugin |
-| Key missing everywhere | The key name is shown. `lang: missing key <key>` once in the console |
-| File is not readable as YAML | Warning `lang/<file>: …` in the console. That language uses the bundled texts |
-
-## New keys after an update
-
-On server start the files of the four bundled languages are checked.
-Keys missing from a file are appended to its end under the comment `# added by Piano <version>`.
-Existing keys and edited values are left as they are.
-Nothing is appended to language files you added yourself.
+A key missing from the file uses the built-in text. A key missing from both the file and the built-in texts is shown as the key name, and `lang: missing key <key>` is logged to the console. New keys from a plugin update are appended to the end of the four bundled language files under the comment `# added by Piano <version>`, and existing keys and values are not changed. New keys are not appended to language files you added.
 
 ## Adding a language
 
 1. Copy `plugins/Piano/lang/en_us.yml`.
-2. Save it under the new code, such as `fr_fr.yml`.
-3. Translate the values.
-4. Save, then run `/piano reload`.
+2. Save it under the Minecraft client language code in lower case, such as `fr_fr.yml`.
+3. Translate the values and keep the key names, the `{0}` places and the tags.
+4. Save and run `/piano reload`.
 
-Keep the key names, the `{0}` places and the tags.
-The code is the Minecraft client language code in lower case.
-With `auto`, the file is used for players whose client language equals that code.
-The nearest-language rule does not apply to added languages, so with only `fr_fr.yml` a player whose client is `fr_ca` sees `en_us`.
-Untranslated keys may be deleted, and a missing key is shown in `en_us`.
-To use the language for every player, put its code in `general.language`.
+With `general.language` at `auto`, the file applies only to players whose client language equals that code exactly: with only `fr_fr.yml`, a player whose client is `fr_ca` gets `en_us`. A language code in `general.language` applies it to every player. A key missing from the file is shown in the `en_us` text.

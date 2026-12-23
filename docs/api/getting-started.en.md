@@ -1,14 +1,10 @@
 # API getting started
 
-The API package is `piano.api` and the event package is `piano.api.event`.
-`PianoAPI.API_VERSION` is currently `4`.
+The Piano API lets other plugins work with notes, songs, NPCs and stages. The API is in the `piano.api` package and the events are in `piano.api.event`. `PianoAPI.API_VERSION` is currently `5`.
 
 ## plugin.yml
 
-| Key | Use when |
-|---|---|
-| `depend` | Piano must be present |
-| `softdepend` | The plugin also works without Piano |
+A plugin that requires Piano lists it under `depend` in `plugin.yml`, and a plugin that also works without it lists it under `softdepend`. Either way Piano loads first, and the API is available from `onEnable`.
 
 ```yaml
 depend: [Piano]
@@ -18,13 +14,9 @@ depend: [Piano]
 softdepend: [Piano]
 ```
 
-Both keys make Piano enable before your plugin.
-
 ## Build setup
 
-There is no public Maven repository artifact.
-Put `Piano-0.24.0.jar` in the `libs/` folder of the project and reference it as compile-only.
-Do not include Piano classes in your plugin jar.
+Piano is not in a Maven repository. Put `Piano-0.25.1.jar` in the project's `libs/` folder and add it as a compile-only dependency. Piano classes are not included in the built jar.
 
 === "Maven"
 
@@ -32,33 +24,31 @@ Do not include Piano classes in your plugin jar.
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.24.0</version>
+      <version>0.25.1</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.24.0.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.25.1.jar</systemPath>
     </dependency>
     ```
-
-    A `system` scope dependency is not packaged into the output jar.
 
 === "Gradle"
 
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.24.0.jar"))
+        compileOnly(files("libs/Piano-0.25.1.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.24.0.jar')
+        compileOnly files('libs/Piano-0.25.1.jar')
     }
     ```
 
 ## Getting the API
 
-Piano registers `PianoAPI` as a Bukkit service when it enables.
+`PianoAPI` is registered as a Bukkit service and is loaded from the services manager. It is `null` when Piano is not enabled.
 
 ```java
 import org.bukkit.Bukkit;
@@ -71,20 +61,17 @@ if (piano == null) {
 }
 ```
 
-The static method `PianoAPI.get()` returns the same value.
+The static method `PianoAPI.get()` returns the same instance.
 
 ```java
 PianoAPI piano = PianoAPI.get();   // null when Piano is not enabled
 ```
 
-- Handle `null` when using `softdepend`.
-- Get the API in or after your plugin's `onEnable`.
-- The service is unregistered when Piano disables, so get the reference again each time it is needed.
+A `softdepend` plugin needs the `null` check. The service is unregistered when Piano is disabled, so the reference is loaded again each time it is used.
 
 ## Version check
 
-`apiVersion()` returns the API version of the Piano installed on the server.
-`PianoAPI.API_VERSION` is the value of the jar used at compile time.
+When the Piano on the server is older than the jar used at compile time, calling a method it does not have throws an error. `apiVersion()` returns the API version of the Piano installed on the server, and features from version 2 on are called after checking this value, as below. Methods and events are only added, and `API_VERSION` is never lowered.
 
 ```java
 PianoAPI piano = Bukkit.getServicesManager().load(PianoAPI.class);
@@ -99,20 +86,14 @@ if (piano != null && piano.apiVersion() >= 4) {
 | 2 | `PianoNPC`, `npcs()`, `npc()`, `createNpc()`, `playTogether()`, `PianoNoteEvent.Source.NPC`, `PianoNoteEvent.getNpc()` |
 | 3 | `PianoStage`, `stages()`, `stage()`, `stageAt()`, `createStage()`, `PianoStageChordEvent` |
 | 4 | `PianoNPC.getLook()`, `PianoNPC.setLook()` |
-
-## Compatibility
-
-- Methods and events are only added.
-- `API_VERSION` is raised when something is added and is never lowered.
-- Check `apiVersion()` before using anything newer than version 1.
-- Calling a method the installed Piano does not have throws an error.
+| 5 | `PianoNPC.getPiano()`, `PianoNPC.setPiano()` |
 
 ## Threads
 
 !!! warning
-    Call every method, including the methods of `PianoNPC` and `PianoStage`, on the server main thread only.
+    Every API method, including the methods of `PianoNPC` and `PianoStage`, must be called on the main thread only.
 
-From an asynchronous task, switch to the main thread first.
+An asynchronous task hands the call over to the main thread, as below.
 
 ```java
 Bukkit.getScheduler().runTask(plugin, () -> {

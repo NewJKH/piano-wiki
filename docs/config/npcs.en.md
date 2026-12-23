@@ -1,42 +1,19 @@
 # NPC files
 
-The path is `plugins/Piano/npcs/<name>.yml`.
-One file is one NPC, and the file name is the NPC name.
-A name is 1 to 16 Korean or English letters, digits or underscores.
-Changes made by command or on the `/piano admin` screen are saved to this file.
+Each NPC is saved in one file, `plugins/Piano/npcs/<name>.yml`, and the file name is the NPC name. A name is 1–16 Korean characters, letters, digits or underscores. Values changed by commands or on the `/piano admin` screen are saved to this file as well.
 
 ## Applying changes
 
-The files are read when the server starts and when `/piano reload` is run.
-Changes made by command or on the `/piano admin` screen apply at once.
-
-| Situation | Result |
-|---|---|
-| File edited | Applied on the next `/piano reload` |
-| New file | NPC created on the next `/piano reload` |
-| File deleted | NPC removed on the next `/piano reload` |
-| Bad value | That key keeps its old value, console warning |
-| File is not readable as YAML | Previous settings kept |
-| New file without the location keys | No NPC created, console warning |
-| `song` is not in the song list | Console warning |
-
-Console lines:
-
-```text
-NPC pianist: file changes applied.
-NPC pianist: created from the file.
-NPC pianist: the file was deleted, NPC removed.
-NPC pianist: volume value 'x' does not fit, keeping '100'.
-```
+Edited, added and deleted files are applied with `/piano reload`: a new file becomes an NPC, and the NPC of a deleted file is removed. Invalid values are rolled back and logged to the console. A `song` that is not in the song list is also logged, and a file that fails YAML parsing keeps its previous settings.
 
 ## Location
 
-`world`, `x`, `y` and `z` are required when a new NPC is created from a file.
+`world`, `x`, `y` and `z` are required when an NPC is created from a file. Without them no NPC is created, and it is logged to the console.
 
 | Key | Values | Description |
 |---|---|---|
-| `world` | world name | World the NPC stands in |
-| `x`, `y`, `z` | number | Place the NPC stands at |
+| `world` | world name | World of the NPC's own spot |
+| `x`, `y`, `z` | number | The NPC's own spot |
 | `yaw` | number | Direction it faces. 0 south, 90 west, 180 north, 270 east |
 
 ## Performance
@@ -54,11 +31,14 @@ NPC pianist: volume value 'x' does not fit, keeping '100'.
 | `volume` | 5~100 | 100 | Volume (%) |
 | `loop` | true, false | false | Starts again when the song ends |
 | `sit` | true, false | false | Seated pose |
+| `piano-search-radius` | default, 1~64 | default | Radius in which a placed piano is looked for (blocks) |
+| `piano` | 'world x y z' | '' | Piano to pin to. Empty takes the nearest free piano in the radius |
+| `return-home` | default, true, false | default | Returns to its own spot when playing ends |
 | `playing` | true, false | false | Playing state. true starts, false stops |
 
-Changing `song` stops the song that is playing, and with `playing` at `true` the new song starts.
-When `part-to` is before `part-from` the NPC plays to the end of the song.
-On server start only NPCs with both `loop` and `playing` at `true` continue playing.
+Changing `song` stops the song that is playing, and with `playing` at `true` the new song starts. When `part-to` is not after `part-from`, the NPC plays to the end of the song. After a server restart only NPCs with both `loop` and `playing` at `true` play again, from the start.
+
+When `playing` becomes `true` the NPC walks to a piano, sits down and plays. With no free piano in the radius it does not play, and it is logged to the console. `piano` is the coordinates of a block the placed piano occupies, and it is saved when the NPC is pinned with `/piano npc piano <name>`.
 
 ## Appearance
 
@@ -75,22 +55,7 @@ On server start only NPCs with both `loop` and `playing` at `true` continue play
 
 ## default
 
-`default` in an appearance key follows the value of the same name in `npc.defaults` of [config.yml](config-yml.en.md).
-An applied change to `npc.defaults` also applies to every NPC that uses `default`.
-The comments in the file show the current defaults.
-
-| Key | Initial value in `npc.defaults` |
-|---|---|
-| `nametag` | true |
-| `nametag-text` | '{name}' |
-| `nametag-height` | 0.3 |
-| `now-playing` | true |
-| `scale` | 1.0 |
-| `glow` | false |
-| `glow-color` | white |
-| `hand` | '' |
-
-`default` in `effect` follows `play.default-effect`.
+An appearance key at `default` uses the value of the same name in `npc.defaults` of [config.yml](config-yml.en.md), and a change to `npc.defaults` changes every NPC that uses `default`. `effect` at `default` uses `play.default-effect`, and `piano-search-radius` and `return-home` at `default` use `npc.piano-search-radius` (default 16) and `npc.return-home` (default false).
 
 ## Example
 
@@ -115,6 +80,10 @@ volume: 100
 loop: false
 sit: false
 
+piano-search-radius: default
+piano: ''
+return-home: default
+
 nametag: default
 nametag-text: '&e{name}'
 nametag-height: default
@@ -129,5 +98,4 @@ playing: false
 
 ## Old file
 
-An `npcs.yml` from before 0.18.0 is moved to `npcs/<name>.yml` on the first start, and the original is kept as `npcs.yml.bak`.
-Nothing is moved when the `npcs/` folder already exists.
+An `npcs.yml` from before 0.18.0 is converted to `npcs/<name>.yml` on server start, and the original is kept as `npcs.yml.bak`. It is not converted when the `npcs/` folder already exists.

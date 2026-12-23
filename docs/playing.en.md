@@ -1,16 +1,10 @@
 # Playing
 
-The piano screen is the anvil screen, and while it is open typed characters are read as keys.
-Play with English input.
+The piano screen is a modified anvil screen, and characters typed while it is open are read as keys. The keys are read as English letters and digits, so play with English input.
 
 ## Opening and closing
 
-| Action | How |
-|---|---|
-| Open | `/piano`, right-click with the piano item, right-click a placed piano, right-click a marked anvil |
-| Close | ESC, `/piano close` |
-
-The inventory is stored away while the piano is open and returns on close.
+The piano screen opens with `/piano` or a right-click with the piano item, on a placed piano or on a marked anvil. It closes with ESC or `/piano close`. The inventory is stored away while the screen is open and returns on close.
 
 ## Control keys
 
@@ -26,7 +20,7 @@ The inventory is stored away while the piano is open and returns on close.
 
 ## Keys and notes
 
-Layout in the default state (C2–C7).
+This is the layout in the default state (C2–C7). Middle C (C4, MIDI 60) is `t`.
 
 | Octave | C | C# | D | D# | E | F | F# | G | G# | A | A# | B |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -35,44 +29,28 @@ Layout in the default state (C2–C7).
 | 4 | `t` | Shift+`t` | `y` | Shift+`y` | `u` | `i` | Shift+`i` | `o` | Shift+`o` | `p` | Shift+`p` | `a` |
 | 5 | `s` | Shift+`s` | `d` | Shift+`d` | `f` | `g` | Shift+`g` | `h` | Shift+`h` | `j` | Shift+`j` | `k` |
 | 6 | `l` | Shift+`l` | `z` | Shift+`z` | `x` | `c` | Shift+`c` | `v` | Shift+`v` | `b` | Shift+`b` | `n` |
-| 7 | `m` | | | | | | | | | | | |
-
-Middle C (C4, MIDI 60) is `t`.
+| 7 | `m` | Shift+`m` | | | | | | | | | | |
 
 ## Shift and prefix keys
 
-- Shift on an E or B key is ignored.
-- `,` and `.` apply to the next note only.
-- A prefix key expires after 1 second.
-- Notes outside the 88-key range (A0–C8, MIDI 21–108) make no sound.
+The prefix keys `,` and `.` apply to the next note only and expire 1 second after the press. The reachable range depends on the octave state and the prefix key, as in the table below. Notes outside the 88-key range (A0–C8, MIDI 21–108) make no sound. Shift on an E or B key is ignored.
 
 | Octave state | Plain | `,` prefix | `.` prefix |
 |---|---|---|---|
-| `-` twice (−2) | A0 – C5 | A0 – C3 | C1 – C6 |
-| `-` once (−1) | C1 – C6 | A0 – C4 | C2 – C7 |
-| Default (0) | C2 – C7 | A0 – C5 | C3 – C8 |
-| `=` once (+1) | C3 – C8 | C1 – C6 | C4 – C8 |
+| `-` twice (−2) | A0 – C#5 | A0 – C#3 | C1 – C#6 |
+| `-` once (−1) | C1 – C#6 | A0 – C#4 | C2 – C#7 |
+| Default (0) | C2 – C#7 | A0 – C#5 | C3 – C8 |
+| `=` once (+1) | C3 – C8 | C1 – C#6 | C4 – C8 |
 
-In the default state A0 is `,` then `6` and C8 is `.` then `m`.
+In the default state the lowest note A0 is `,` then `6`, and the highest note C8 is `.` then `m`.
 
 ## Sustain
 
-Toggle with Space or `/piano sustain`.
-
-| State | Note |
-|---|---|
-| On | Long ringing note |
-| Off | Short note |
-
-- Turning it off cuts the long notes that are ringing.
-- The state is saved per player.
-- The server cannot see key releases.
+Space or `/piano sustain` toggles sustain. On gives long ringing notes, and turning it off cuts the long notes that are ringing. The state is kept per player until the server restarts.
 
 ## Instruments
 
-Change with `/piano sound <name>` or with `[` / `]` while playing.
-`/piano sound` alone shows the list.
-The chosen instrument is saved on the player, and a player who has never chosen one uses `play.default-sound` (default `grand`).
+`/piano sound <name>` or `[` and `]` while playing changes the instrument, and `/piano sound` alone shows the list. The choice is saved per player. A player who has never chosen one plays with `play.default-sound` (default `grand`).
 
 | Name | Instrument |
 |---|---|
@@ -92,9 +70,7 @@ The chosen instrument is saved on the player, and a player who has never chosen 
 
 ## Effects
 
-Choose with `/piano effect <name>`.
-`/piano effect` alone shows the list.
-The chosen effect is saved on the player, and a player who has never chosen one uses `play.default-effect` (default `range`).
+`/piano effect <name>` chooses the effect, and `/piano effect` alone shows the list. The choice is saved per player. A player who has never chosen one gets `play.default-effect` (default `range`).
 
 | Name | Effect |
 |---|---|
@@ -110,8 +86,7 @@ The chosen effect is saved on the player, and a player who has never chosen one 
 
 ## Chord condition
 
-A single note does not trigger the effect.
-When `effect.notes` notes arrive within `effect.window-ms`, particles appear once in a box around the player.
+When `effect.notes` notes arrive within `effect.window-ms`, the effect appears once in a box around the player. Inside a [stage](stages.en.md) the stage's effect replaces the player's effect.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -125,52 +100,20 @@ When `effect.notes` notes arrive within `effect.window-ms`, particles appear onc
 | `effect.low-max` | 0–127 | 51 | A chord is low when its average MIDI number is at or below this |
 | `effect.high-min` | 0–127 | 76 | A chord is high when its average MIDI number is at or above this |
 
-Inside a [stage](stages.en.md) the stage's effect replaces the player's effect.
-
 ## On the screen
 
-| Place | Content |
-|---|---|
-| Three plates at the top | Sustain state, instrument, effect |
-| Plate in the middle | `Stage : stage name ( Player: count )` |
-| Keyboard | The key just pressed is drawn pressed |
-| Below the keyboard | Control key hints |
-
-- Outside a stage it reads `Stage : X`.
-- The count is the number of players who hear the piano, including the player at the piano.
-- On a stage it counts the players inside the stage, and outside a stage the players within 64 blocks.
+The three plates at the top show the sustain state, the instrument and the effect, and the plate in the middle shows `Stage : stage name ( Player: count )`. The count is the number of players who hear the piano, including the player at the piano: players inside the stage when on a stage, players within 64 blocks otherwise. Outside a stage the stage name is `X`.
 
 ## Seat and view
 
-Right-clicking a placed piano seats the player at the keys and the view slowly circles the piano.
-Closing the screen stands the player up and returns the view.
-
-- While the view circles, the player sees a copy of their own character on the seat and other players see the real character.
-- `/piano`, the piano item and marked anvils do not seat the player.
-- The settings are `piano.sit` and `piano.camera` in [config.yml](config/config-yml.en.md).
+Right-clicking a placed piano seats the character at the keys, and the view leaves the character and slowly circles the piano. Closing the screen stands the character up and returns the view. `/piano`, the piano item and marked anvils do not seat the player. Seat and view are turned on and off with `piano.sit` and `piano.camera` in [config.yml](config/config-yml.en.md).
 
 ## Piano lock
 
-A placed piano or a marked anvil is used by one player at a time.
+A placed piano or a marked anvil is used by one player at a time. Another player who right-clicks it sees "… is playing" and the screen does not open. A placed piano held by an [NPC](npcs.en.md) does not open either, and the NPC's name is shown. `/piano` and the piano item open regardless of the lock, and `piano.bypass` ignores the lock.
 
-- Another player who right-clicks sees "… is playing" at the bottom of the screen.
-- The piano also stays closed while a playing NPC is within 2.5 blocks of its centre.
-- Playing opened with `/piano` or the piano item is not affected by the lock.
-- Permission `piano.bypass` opens a piano that someone else is using.
-
-The seat is released in these cases.
-
-| Case | Condition |
-|---|---|
-| Screen closed | ESC, `/piano close` |
-| Player quits | |
-| Player dies | |
-| Player moves away | More than 8 blocks from the piano, or another world |
-| No key pressed | No note for `piano.lock-idle-seconds` seconds (default 180, 0 disables) |
+The lock is released when the player closes the screen, leaves the server, dies, moves more than 8 blocks from the piano, or changes world. It is also released after `piano.lock-idle-seconds` seconds (default 180) without a key press, and 0 disables the time limit.
 
 ## Limits
 
-- Ctrl and Alt combinations do not reach the server.
-- Pressing Tab interrupts the input.
-- After 4 seconds without input the plugin reopens the screen.
-- Notes played from the keyboard always have maximum velocity (127).
+Ctrl and Alt combinations do not reach the server, and pressing Tab interrupts the input. After 4 seconds without input the plugin reopens the screen.

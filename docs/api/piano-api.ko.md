@@ -1,6 +1,6 @@
 # PianoAPI
 
-`piano.api.PianoAPI`는 음, 곡, 피아노 화면, NPC, 무대를 다루는 메서드가 모여 있는 인터페이스입니다. 모든 메서드는 메인 스레드에서 호출해야 하며, 인스턴스를 가져오는 방법은 [API 시작하기](getting-started.ko.md) 문서에 있습니다.
+`piano.api.PianoAPI`는 음, 곡, 피아노 화면, NPC, 무대를 다루는 인터페이스입니다. 모든 메서드는 메인 스레드에서 호출해야 하며, 인스턴스를 가져오는 방법은 [API 시작하기](getting-started.ko.md)에 있습니다.
 
 ## 값 규칙
 
@@ -25,7 +25,7 @@
 
 ### PianoSession
 
-`session(Player)`이 돌려주는 불변 레코드이고, 호출한 시점의 상태를 담은 스냅샷이라서 최신 상태가 필요하면 다시 호출해야 합니다.
+`session(Player)`이 반환하는 불변 레코드이며, 호출한 시점의 스냅샷입니다.
 
 ```java
 public record PianoSession(String instrument, String effect, int octave, boolean sustain) {}
@@ -48,7 +48,7 @@ public record PianoSession(String instrument, String effect, int octave, boolean
 | `playSong(Location location, String song, String instrument)` | `UUID` | 고정 위치에서 곡을 재생<br>`instrument`가 `null`이면 서버 기본 악기<br>`stopSong(UUID)`에 넘길 핸들을 반환<br>재생에 실패하면 `null` |
 | `stopSong(UUID handle)` | `boolean` | `playSong(Location, String, String)`으로 재생한 곡을 정지<br>재생 중이 아니었으면 `false` |
 
-고정 위치에서 재생하는 곡은 음이 나도 `PianoNoteEvent`가 발생하지 않고, 곡의 시작과 끝만 `PianoSongStartEvent`와 `PianoSongStopEvent`로 알 수 있습니다.
+고정 위치에서 재생하는 곡은 `PianoNoteEvent`가 발생하지 않으며, `PianoSongStartEvent`와 `PianoSongStopEvent`만 발생합니다.
 
 ## 피아노
 
@@ -60,18 +60,18 @@ public record PianoSession(String instrument, String effect, int octave, boolean
 
 ## NPC
 
-NPC 메서드는 API 버전 2부터 지원하고, 가져온 NPC 객체의 메서드는 [PianoNPC](npc.ko.md) 문서에 있습니다.
+API 버전 2부터 지원하며, NPC 객체의 메서드는 [PianoNPC](npc.ko.md)에 있습니다.
 
 | 메서드 | 반환 | 설명 |
 |---|---|---|
 | `npcs()` | `List<PianoNPC>` | 피아노 NPC 전체 목록 |
 | `npc(String name)` | `PianoNPC` | 이름으로 찾은 NPC<br>없으면 `null` |
 | `createNpc(String name, Location location, String skin)` | `PianoNPC` | 지정한 위치에 NPC를 생성<br>NPC가 바라보는 방향은 `location`의 방향<br>`name`은 한글, 영문, 숫자, 밑줄 1~16자<br>`skin`은 스킨을 가져올 플레이어 이름, `null`이면 기본 스킨<br>이름이 중복되거나 값이 잘못되면 `null` |
-| `playTogether(java.util.Collection<PianoNPC> npcs)` | `int` | 여러 NPC의 연주를 같은 틱에 시작<br>시작한 NPC 수를 반환 |
+| `playTogether(java.util.Collection<PianoNPC> npcs)` | `int` | 여러 NPC를 각자의 피아노로 보내고, 마지막 NPC가 앉은 뒤 같은 틱에 연주 시작<br>빈 피아노를 잡은 NPC 수를 반환 |
 
 ## 무대
 
-무대 메서드는 API 버전 3부터 지원하고, 가져온 무대 객체의 메서드는 [PianoStage](stage.ko.md) 문서에 있습니다.
+API 버전 3부터 지원하며, 무대 객체의 메서드는 [PianoStage](stage.ko.md)에 있습니다.
 
 | 메서드 | 반환 | 설명 |
 |---|---|---|
@@ -91,4 +91,4 @@ NPC 메서드는 API 버전 2부터 지원하고, 가져온 NPC 객체의 메서
 | `songs()` | `List<String>` | 재생 가능한 곡 이름 목록, 정렬된 상태 |
 | `songLength(String song)` | `long` | 곡 길이(ms)<br>없는 곡이면 `-1` |
 
-`int API_VERSION = 4` 상수는 컴파일할 때 쓴 jar의 API 버전이어서, 서버에 설치된 버전을 확인할 때는 `apiVersion()`을 씁니다.
+`int API_VERSION = 5` 상수는 컴파일에 쓴 jar의 API 버전이며, 서버에 설치된 버전은 `apiVersion()`이 반환합니다.

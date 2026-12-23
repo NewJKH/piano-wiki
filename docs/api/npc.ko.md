@@ -1,13 +1,13 @@
 # PianoNPC
 
-`piano.api.PianoNPC`는 피아노를 연주하는 NPC 하나를 다루는 인터페이스로, API 버전 2부터 지원하며 `PianoAPI.npc(String)` 또는 `PianoAPI.createNpc(String, Location, String)`으로 가져옵니다. 값을 바꾸면 바로 저장되므로 서버를 재시작한 뒤에도 유지됩니다. 모든 메서드는 메인 스레드에서 호출해야 합니다.
+`piano.api.PianoNPC`는 피아노 NPC 하나를 다루는 인터페이스이며, API 버전 2부터 지원합니다. `PianoAPI.npc(String)` 또는 `PianoAPI.createNpc(String, Location, String)`으로 가져옵니다. 바꾼 값은 바로 저장되며, 모든 메서드는 메인 스레드에서 호출해야 합니다.
 
 ## 메서드
 
 | 메서드 | 반환 | 설명 |
 |---|---|---|
 | `getName()` | `String` | NPC 이름 |
-| `getLocation()` | `Location` | NPC 위치, 복사본 |
+| `getLocation()` | `Location` | NPC의 현재 위치, 복사본<br>피아노로 이동했으면 그 자리 |
 | `getSkin()` | `String` | 스킨을 가져온 플레이어 이름<br>기본 스킨이면 `null` |
 | `getSong()` | `String` | 연주할 곡<br>지정하지 않았으면 `null` |
 | `setSong(String song)` | `boolean` | 곡을 지정<br>없는 곡이면 `false`<br>연주 중이었으면 새 곡으로 다시 시작 |
@@ -26,7 +26,9 @@
 | `setEffect(String effect)` | `boolean` | 이펙트를 지정<br>없는 id면 `false` |
 | `isLoop()` | `boolean` | 반복 여부 |
 | `setLoop(boolean loop)` | `void` | 반복을 켜거나 끔 |
-| `play()` | `boolean` | 담당 파트를 처음부터 연주<br>곡을 지정하지 않았으면 `false`<br>곡 파일이 없으면 `false`<br>리스너에서 시작을 취소하면 `false` |
+| `getPiano()` | `Location` | NPC가 잡은 설치 피아노의 가운데<br>잡은 피아노가 없으면 고정된 피아노<br>둘 다 없으면 `null`<br>API 버전 5부터 |
+| `setPiano(Location piano)` | `boolean` | 그 블록의 설치 피아노에 고정<br>`null`이면 고정 해제<br>설치 피아노가 없는 블록이면 `false`<br>API 버전 5부터 |
+| `play()` | `boolean` | 탐색 반경 안의 빈 설치 피아노로 걸어가 앉은 뒤 담당 파트를 처음부터 연주<br>곡을 지정하지 않았으면 `false`<br>곡 파일이 없으면 `false`<br>반경 안에 빈 피아노가 없으면 `false` |
 | `stop()` | `boolean` | 연주를 정지<br>연주 중이 아니었으면 `false` |
 | `isPlaying()` | `boolean` | 연주 중이면 `true` |
 | `remove()` | `void` | NPC를 완전히 삭제 |
@@ -35,7 +37,7 @@
 
 ## Part
 
-`PianoNPC.Part`는 NPC가 곡에서 맡는 파트를 나타내는 enum이고, `RANGE`는 `setPart`가 아니라 `setPartRange(long, long)`으로 구간을 정할 때 지정됩니다.
+`PianoNPC.Part`는 NPC가 맡는 파트를 나타내는 enum입니다. `RANGE`는 `setPartRange(long, long)`으로만 지정됩니다.
 
 | 값 | 설명 |
 |---|---|
@@ -46,7 +48,7 @@
 
 ## 겉모습 옵션
 
-아래는 `getLook`, `setLook`의 `option`에 넣는 이름이고 값은 전부 문자열로 넘깁니다. `setLook`을 호출하면 바뀐 겉모습을 적용하려고 NPC가 다시 생성됩니다.
+`getLook`, `setLook`의 `option`에 넣는 이름이며, 값은 전부 문자열입니다. `setLook`이 성공하면 NPC 엔티티가 다시 소환됩니다.
 
 | 옵션 | 값 | 설명 |
 |---|---|---|
@@ -63,7 +65,7 @@
 
 ```java
 PianoAPI piano = PianoAPI.get();
-if (piano == null || piano.apiVersion() < 4) return;
+if (piano == null || piano.apiVersion() < 5) return;
 
 PianoNPC npc = piano.createNpc("pianist", player.getLocation(), null);
 if (npc == null) return;
@@ -74,5 +76,7 @@ npc.setInstrument("felt");
 npc.setRange(32);
 npc.setLoop(true);
 npc.setLook("glow", "true");
-npc.play();
+if (!npc.play()) {
+    // 탐색 반경 안에 빈 설치 피아노가 없습니다.
+}
 ```
