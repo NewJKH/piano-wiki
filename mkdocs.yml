@@ -1,0 +1,103 @@
+site_name: Piano
+site_url: https://newjkh.github.io/piano-wiki/
+site_description: 88-key piano plugin for Paper servers. No client mod.
+copyright: Piano
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Light
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Dark
+  icon:
+    logo: material/piano
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: ko
+          default: true
+          name: 한국어
+          build: true
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            시작하기: Getting started
+            설치: Installation
+            첫 피아노: First piano
+            연주: Playing
+            자동 연주·MIDI: Auto play and MIDI
+            무대: Stages
+            NPC: NPCs
+            설정 파일: Config files
+            명령어: Commands
+            권한: Permissions
+            관리자 GUI: Admin GUI
+            업데이트: Updates
+            시작: Getting started
+            이벤트: Events
+            예제: Examples
+nav:
+  - Piano: index.md
+  - 시작하기:
+      - 설치: getting-started/install.md
+      - 첫 피아노: getting-started/first-piano.md
+  - 연주: playing.md
+  - 자동 연주·MIDI: auto-play.md
+  - 무대: stages.md
+  - NPC: npcs.md
+  - 설정 파일:
+      - config.yml: config/config-yml.md
+      - stages: config/stages.md
+      - npcs: config/npcs.md
+      - lang: config/lang.md
+  - 명령어: commands.md
+  - 권한: permissions.md
+  - 관리자 GUI: admin-gui.md
+  - 업데이트: updates.md
+  - API:
+      - 시작: api/getting-started.md
+      - PianoAPI: api/piano-api.md
+      - PianoNPC: api/npc.md
+      - PianoStage: api/stage.md
+      - 이벤트: api/events.md
+      - 예제: api/examples.md
+  - FAQ: faq.md
