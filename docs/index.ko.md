@@ -1,12 +1,6 @@
 # Piano
 
-Piano는 Paper 서버용 플러그인입니다.
-
-모루 화면에서 키보드로 88건반 피아노를 연주합니다.
-
-화면, 건반, 소리는 리소스팩에 들어 있습니다.
-
-클라이언트 모드는 필요 없습니다.
+Piano는 Paper 서버에서 모루 화면을 열어 키보드로 88건반 피아노를 연주하는 플러그인입니다. 화면과 건반, 소리가 모두 리소스팩에 들어 있어 클라이언트 모드는 필요 없습니다.
 
 ## 기능
 
@@ -50,6 +44,4 @@ Piano는 Paper 서버용 플러그인입니다.
 
 ## Star Music Player
 
-Star Music Player에서 400개가 넘는 MIDI 곡을 받습니다.
-
-[Discord](https://discord.gg/zmVwZ4tj48)
+자동 연주에 쓸 MIDI 곡은 Star Music Player [Discord](https://discord.gg/zmVwZ4tj48)에서 400개 넘게 받습니다.

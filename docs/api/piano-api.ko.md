@@ -1,8 +1,6 @@
 # PianoAPI
 
-`piano.api.PianoAPI` 인터페이스입니다.
-가져오는 방법은 [API 시작하기](getting-started.ko.md) 문서에 있습니다.
-모든 메서드는 메인 스레드에서 호출해야 합니다.
+`piano.api.PianoAPI`는 음, 곡, 피아노 화면, NPC, 무대를 다루는 메서드가 모여 있는 인터페이스입니다. 모든 메서드는 메인 스레드에서 호출해야 하며, 인스턴스를 가져오는 방법은 [API 시작하기](getting-started.ko.md) 문서에 있습니다.
 
 ## 값 규칙
 
@@ -27,7 +25,7 @@
 
 ### PianoSession
 
-불변 레코드라서 만든 뒤에는 값이 바뀌지 않습니다.
+`session(Player)`이 돌려주는 불변 레코드이고, 호출한 시점의 상태를 담은 스냅샷이라서 최신 상태가 필요하면 다시 호출해야 합니다.
 
 ```java
 public record PianoSession(String instrument, String effect, int octave, boolean sustain) {}
@@ -50,7 +48,7 @@ public record PianoSession(String instrument, String effect, int octave, boolean
 | `playSong(Location location, String song, String instrument)` | `UUID` | 고정 위치에서 곡을 재생<br>`instrument`가 `null`이면 서버 기본 악기<br>`stopSong(UUID)`에 넘길 핸들을 반환<br>재생에 실패하면 `null` |
 | `stopSong(UUID handle)` | `boolean` | `playSong(Location, String, String)`으로 재생한 곡을 정지<br>재생 중이 아니었으면 `false` |
 
-고정 위치에서 재생하는 곡은 음이 나도 `PianoNoteEvent`가 발생하지 않습니다.
+고정 위치에서 재생하는 곡은 음이 나도 `PianoNoteEvent`가 발생하지 않고, 곡의 시작과 끝만 `PianoSongStartEvent`와 `PianoSongStopEvent`로 알 수 있습니다.
 
 ## 피아노
 
@@ -62,8 +60,7 @@ public record PianoSession(String instrument, String effect, int octave, boolean
 
 ## NPC
 
-API 버전 2부터 지원합니다.
-NPC 객체의 메서드는 [PianoNPC](npc.ko.md) 문서에 있습니다.
+NPC 메서드는 API 버전 2부터 지원하고, 가져온 NPC 객체의 메서드는 [PianoNPC](npc.ko.md) 문서에 있습니다.
 
 | 메서드 | 반환 | 설명 |
 |---|---|---|
@@ -74,8 +71,7 @@ NPC 객체의 메서드는 [PianoNPC](npc.ko.md) 문서에 있습니다.
 
 ## 무대
 
-API 버전 3부터 지원합니다.
-무대 객체의 메서드는 [PianoStage](stage.ko.md) 문서에 있습니다.
+무대 메서드는 API 버전 3부터 지원하고, 가져온 무대 객체의 메서드는 [PianoStage](stage.ko.md) 문서에 있습니다.
 
 | 메서드 | 반환 | 설명 |
 |---|---|---|
@@ -95,4 +91,4 @@ API 버전 3부터 지원합니다.
 | `songs()` | `List<String>` | 재생 가능한 곡 이름 목록, 정렬된 상태 |
 | `songLength(String song)` | `long` | 곡 길이(ms)<br>없는 곡이면 `-1` |
 
-`int API_VERSION = 4` 상수는 컴파일할 때 쓴 jar의 API 버전입니다.
+`int API_VERSION = 4` 상수는 컴파일할 때 쓴 jar의 API 버전이어서, 서버에 설치된 버전을 확인할 때는 `apiVersion()`을 씁니다.

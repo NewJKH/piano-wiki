@@ -1,10 +1,6 @@
 # PianoNPC
 
-`piano.api.PianoNPC` 인터페이스입니다.
-API 버전 2부터 지원합니다.
-`PianoAPI.npc(String)` 또는 `PianoAPI.createNpc(String, Location, String)`으로 가져옵니다.
-값을 바꾸면 바로 저장되므로 서버 재시작 후에도 유지됩니다.
-모든 메서드는 메인 스레드에서 호출해야 합니다.
+`piano.api.PianoNPC`는 피아노를 연주하는 NPC 하나를 다루는 인터페이스로, API 버전 2부터 지원하며 `PianoAPI.npc(String)` 또는 `PianoAPI.createNpc(String, Location, String)`으로 가져옵니다. 값을 바꾸면 바로 저장되므로 서버를 재시작한 뒤에도 유지됩니다. 모든 메서드는 메인 스레드에서 호출해야 합니다.
 
 ## 메서드
 
@@ -39,7 +35,7 @@ API 버전 2부터 지원합니다.
 
 ## Part
 
-`PianoNPC.Part` enum입니다.
+`PianoNPC.Part`는 NPC가 곡에서 맡는 파트를 나타내는 enum이고, `RANGE`는 `setPart`가 아니라 `setPartRange(long, long)`으로 구간을 정할 때 지정됩니다.
 
 | 값 | 설명 |
 |---|---|
@@ -50,7 +46,7 @@ API 버전 2부터 지원합니다.
 
 ## 겉모습 옵션
 
-`getLook`, `setLook`의 `option`에 넣는 이름이고 값은 전부 문자열입니다.
+아래는 `getLook`, `setLook`의 `option`에 넣는 이름이고 값은 전부 문자열로 넘깁니다. `setLook`을 호출하면 바뀐 겉모습을 적용하려고 NPC가 다시 생성됩니다.
 
 | 옵션 | 값 | 설명 |
 |---|---|---|
@@ -62,8 +58,6 @@ API 버전 2부터 지원합니다.
 | `glow` | `true`, `false` | 발광 테두리 |
 | `glow-color` | 색 이름, 예: `white`, `yellow`, `gold`, `red`, `aqua` | 발광 색 |
 | `hand` | 아이템 이름, 빈 문자열은 빈손 | 손에 든 아이템 |
-
-`setLook`을 호출하면 NPC가 다시 생성됩니다.
 
 ## 예제
 

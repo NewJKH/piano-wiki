@@ -1,37 +1,14 @@
 # NPC 파일
 
-경로는 `plugins/Piano/npcs/<이름>.yml`입니다.
-NPC 하나당 파일 하나이고 파일 이름이 곧 NPC 이름입니다.
-이름에는 한글, 영문, 숫자, 밑줄만 쓰고 길이는 1~16자입니다.
-명령어나 `/piano admin` 화면에서 바꾼 값도 이 파일에 저장됩니다.
+NPC는 `plugins/Piano/npcs/<이름>.yml` 파일 하나에 하나씩 저장되고 파일 이름이 곧 NPC 이름입니다. 이름에는 한글, 영문, 숫자, 밑줄만 쓸 수 있고 길이는 1~16자입니다. 명령어나 `/piano admin` 화면에서 바꾼 값도 이 파일에 저장되기 때문에 어느 쪽으로 설정해도 결과는 같습니다.
 
 ## 리로드
 
-파일은 서버를 켤 때와 `/piano reload` 때 로드됩니다.
-명령어나 `/piano admin` 화면에서 바꾼 값은 바로 적용됩니다.
-
-| 상황 | 동작 |
-|---|---|
-| 파일 수정 | 다음 `/piano reload` 때 적용 |
-| 새 파일 | 다음 `/piano reload` 때 NPC 생성 |
-| 파일 삭제 | 다음 `/piano reload` 때 NPC 삭제 |
-| 값이 잘못됨 | 그 항목만 이전 값 유지, 콘솔에 경고 출력 |
-| YAML 파싱 실패 | 이전 설정 유지 |
-| 새 파일에 위치 항목이 없음 | NPC를 만들지 않음, 콘솔에 경고 출력 |
-| `song`이 곡 목록에 없음 | 콘솔에 경고 출력 |
-
-콘솔에는 아래처럼 로그가 찍힙니다.
-
-```text
-NPC pianist: 파일 변경을 반영했습니다.
-NPC pianist: 파일에서 새로 만들었습니다.
-NPC pianist: 파일이 지워져 NPC를 삭제했습니다.
-NPC pianist: volume 값 'x'이(가) 맞지 않아 '100'(으)로 둡니다.
-```
+파일을 고치거나 새로 넣거나 지운 뒤 `/piano reload`를 입력하면 그대로 반영되어, 새 파일은 NPC가 되고 지운 파일의 NPC는 삭제됩니다. 값이 잘못된 항목은 그 항목만 이전 값으로 남고 콘솔에 경고가 찍히며, `song`이 곡 목록에 없을 때도 경고가 찍힙니다. YAML 파싱에 실패한 파일은 이전 설정을 그대로 씁니다.
 
 ## 위치
 
-파일로 새 NPC를 만들 때는 `world`, `x`, `y`, `z`가 필수입니다.
+파일로 새 NPC를 만들 때는 `world`, `x`, `y`, `z`가 필수이고, 빠져 있으면 NPC가 만들어지지 않고 콘솔에 경고가 찍힙니다.
 
 | 항목 | 값 | 설명 |
 |---|---|---|
@@ -56,10 +33,7 @@ NPC pianist: volume 값 'x'이(가) 맞지 않아 '100'(으)로 둡니다.
 | `sit` | true, false | false | 앉은 자세 |
 | `playing` | true, false | false | 연주 상태. true는 시작, false는 정지 |
 
-`song`을 바꾸면 연주 중이던 곡은 멈춥니다.
-`playing`이 `true`면 새 곡으로 다시 시작합니다.
-`part-to`가 `part-from`보다 앞이면 곡 끝까지 연주합니다.
-서버를 켤 때는 `loop`, `playing`이 둘 다 `true`인 NPC만 연주를 이어 갑니다.
+`song`을 바꾸면 연주 중이던 곡은 멈추고, `playing`이 `true`면 새 곡으로 다시 시작합니다. `part-to`가 `part-from`보다 앞이면 곡 끝까지 연주합니다. 서버를 재시작한 뒤에는 `loop`와 `playing`이 둘 다 `true`인 NPC만 연주를 이어 가므로, 상시 연주하는 NPC는 `loop`를 켜 둬야 합니다.
 
 ## 겉모습
 
@@ -76,22 +50,7 @@ NPC pianist: volume 값 'x'이(가) 맞지 않아 '100'(으)로 둡니다.
 
 ## default
 
-겉모습 항목을 `default`로 두면 [config.yml](config-yml.ko.md)의 `npc.defaults`에 있는 같은 이름의 값이 적용됩니다.
-`npc.defaults`를 바꾸면 `default`로 둔 NPC 전부에 같이 적용됩니다.
-현재 기본값은 파일 안 주석에 적혀 있습니다.
-
-| 항목 | `npc.defaults` 초기값 |
-|---|---|
-| `nametag` | true |
-| `nametag-text` | '{name}' |
-| `nametag-height` | 0.3 |
-| `now-playing` | true |
-| `scale` | 1.0 |
-| `glow` | false |
-| `glow-color` | white |
-| `hand` | '' |
-
-`effect`를 `default`로 두면 `play.default-effect` 값이 적용됩니다.
+겉모습 항목을 `default`로 두면 [config.yml](config-yml.ko.md)의 `npc.defaults`에 있는 같은 이름의 값이 적용되고, `npc.defaults`를 바꾸면 `default`로 둔 NPC 전부가 함께 바뀝니다. 여러 NPC의 겉모습을 한꺼번에 맞추려면 NPC 파일은 `default`로 두고 `npc.defaults`만 고치면 됩니다. `effect`를 `default`로 두면 같은 방식으로 `play.default-effect` 값이 적용됩니다.
 
 ## 예제
 
@@ -130,5 +89,4 @@ playing: false
 
 ## 구버전 파일
 
-0.18.0 이전의 `npcs.yml`은 서버를 처음 켤 때 `npcs/<이름>.yml`로 자동 변환되고 원본은 `npcs.yml.bak`으로 남습니다.
-`npcs/` 폴더가 이미 있으면 변환하지 않습니다.
+0.18.0 이전의 `npcs.yml`은 서버를 처음 켤 때 `npcs/<이름>.yml`로 자동 변환되고 원본은 `npcs.yml.bak`으로 남는데, `npcs/` 폴더가 이미 있으면 변환하지 않습니다.

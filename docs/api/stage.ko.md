@@ -1,11 +1,6 @@
 # PianoStage
 
-`piano.api.PianoStage` 인터페이스입니다.
-API 버전 3부터 지원합니다.
-`PianoAPI.stage(String)`, `PianoAPI.stageAt(Location)`, `PianoAPI.createStage(String, Location, Location)`으로 가져옵니다.
-무대는 월드 안의 직육면체 영역입니다.
-값을 바꾸면 바로 저장됩니다.
-모든 메서드는 메인 스레드에서 호출해야 합니다.
+`piano.api.PianoStage`는 월드 안의 직육면체 영역인 무대 하나를 다루는 인터페이스로, API 버전 3부터 지원하며 `PianoAPI.stage(String)`, `PianoAPI.stageAt(Location)`, `PianoAPI.createStage(String, Location, Location)`으로 가져옵니다. 값을 바꾸면 바로 저장됩니다. 모든 메서드는 메인 스레드에서 호출해야 합니다.
 
 ## 메서드
 
@@ -23,8 +18,7 @@ API 버전 3부터 지원합니다.
 
 ## 옵션
 
-`get`, `set`의 `option`에 넣는 이름이고 값은 전부 문자열입니다.
-옵션 설명과 기본값은 [무대](../stages.ko.md) 문서에 있습니다.
+아래는 `get`, `set`의 `option`에 넣는 이름이고 값은 숫자도 전부 문자열로 넘깁니다. 옵션별 동작과 기본값은 [무대](../stages.ko.md) 문서에 있습니다.
 
 | 옵션 | 값 | 설명 |
 |---|---|---|

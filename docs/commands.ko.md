@@ -1,13 +1,6 @@
 # 명령어
 
-모든 명령어는 `/piano`로 시작합니다.
-`/piano`를 쓰려면 `piano.use` 권한이 필요합니다.
-표의 권한 칸은 `piano.use`에 더해 추가로 확인하는 권한입니다.
-`<>`는 필수 값이고 `[]`는 생략 가능한 값입니다.
-없는 하위 명령어를 입력하면 도움말이 나옵니다.
-
-`[플레이어]`에 다른 플레이어를 적으면 그 명령어의 권한 대신 `piano.others`를 확인합니다.
-규칙은 [권한](permissions.ko.md)에 있습니다.
+모든 명령어는 `/piano`로 시작하고, `/piano`를 쓰려면 `piano.use` 권한이 필요합니다. 표의 권한 칸은 `piano.use`에 더해 추가로 확인하는 권한이며, `<>`는 필수 값이고 `[]`는 생략 가능한 값입니다. `[플레이어]`에 다른 플레이어를 적으면 그 명령어의 권한 대신 `piano.others`를 확인하는데, 자세한 규칙은 [권한](permissions.ko.md)에 있습니다.
 
 ## 플레이어
 
@@ -30,7 +23,7 @@
 | `/piano auto <곡이름> [플레이어]` | `piano.auto` | 곡 자동 연주 |
 | `/piano auto stop [플레이어]` | `piano.auto` | 자동 연주 정지 |
 
-곡은 [자동 연주](auto-play.ko.md)에 있습니다.
+곡을 넣는 방법과 곡 이름 규칙은 [자동 연주](auto-play.ko.md)에 있습니다.
 
 ## 설치
 
@@ -49,7 +42,7 @@
 
 ## NPC
 
-`/piano npc`만 입력하면 도움말이 나옵니다.
+`/piano npc`만 입력하면 도움말이 나오며, 명령어별 동작은 [NPC](npcs.ko.md)에 있습니다.
 
 | 명령어 | 권한 | 설명 |
 |---|---|---|
@@ -70,11 +63,9 @@
 | `/piano npc stop <이름...\|all>` | `piano.npc` | 연주 정지 |
 | `/piano npc loop <이름> [on\|off]` | `piano.npc` | 반복 연주. 값을 생략하면 전환 |
 
-설명은 [NPC](npcs.ko.md)에 있습니다.
-
 ## 무대
 
-`/piano stage`만 입력하면 도움말이 나옵니다.
+`/piano stage`만 입력하면 도움말이 나오며, 옵션 이름과 값은 [무대 파일](config/stages.ko.md)에 있습니다.
 
 | 명령어 | 권한 | 설명 |
 |---|---|---|
@@ -89,8 +80,6 @@
 | `/piano stage anchor <이름>` | `piano.stage` | 빛 막대 자리를 내 위치와 방향으로 이동 |
 | `/piano stage set <이름> <옵션> <값>` | `piano.stage` | 옵션 변경 |
 | `/piano stage test <이름>` | `piano.stage` | 소리 없이 음계와 화음 이펙트 한 번 표시 |
-
-옵션 이름과 값은 [무대 파일](config/stages.ko.md)에 있습니다.
 
 ## 관리
 

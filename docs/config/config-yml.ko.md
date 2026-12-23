@@ -1,70 +1,18 @@
 # config.yml
 
-경로는 `plugins/Piano/config.yml`입니다.
-항목마다 서버 언어로 된 설명 주석이 달려 있습니다.
+`plugins/Piano/config.yml`은 플러그인 전체 설정 파일입니다. 파일을 고친 뒤 `/piano reload`를 입력하면 적용되고, 명령어나 `/piano admin` 설정 화면에서 바꾼 값은 바로 적용되면서 이 파일에도 저장됩니다.
 
 ## 리로드
 
-`config.yml`을 고친 뒤 `/piano reload`로 리로드합니다.
-명령어나 `/piano admin` 설정 화면에서 바꾼 값은 바로 적용되고 `config.yml`에도 저장됩니다.
-
-| 상황 | 동작 |
-|---|---|
-| 서버 시작 | 파일 로드 |
-| 파일 수정 후 `/piano reload` | 적용 |
-| 명령어, `/piano admin` 설정 화면에서 변경 | 즉시 적용, 파일에도 저장 |
-| 값이 잘못됨 | 그 항목만 이전 값 유지, 콘솔에 경고 출력 |
-
-값이 잘못되면 콘솔에 아래 경고가 찍힙니다.
+값이 잘못된 항목은 그 항목만 이전 값으로 남고 콘솔에 아래 경고가 찍히므로, 리로드한 뒤 값이 바뀌지 않았다면 콘솔을 먼저 확인합니다. 숫자 항목에 음수를 넣어도 잘못된 값으로 처리되는데, `piano.model-yaw-offset`, `npc.seat-offset`, `npc.defaults.nametag-height`는 예외입니다.
 
 ```text
 config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 ```
 
-아래 값은 잘못된 값으로 처리됩니다.
-
-- true/false 항목에 true, false가 아닌 값
-- 숫자 항목에 숫자가 아닌 값
-- 숫자 항목에 음수 (`piano.model-yaw-offset`, `npc.seat-offset`, `npc.defaults.nametag-height` 제외)
-- 없는 악기 이름, 이펙트 이름, 색 이름, 아이템 이름
-- `permissions` 항목에 `everyone`, `op`, `none`이 아닌 값
-
 ## 구버전 콘피그 변환
 
-0.19.0 이전의 `config.yml`은 섹션 구분 없이 모든 항목이 최상위에 있습니다.
-서버를 처음 켤 때 한 번만 섹션 구조로 자동 변환되고 원본은 `config.yml.bak`으로 남습니다.
-`config.yml.bak`이 이미 있으면 덮어쓰지 않습니다.
-구버전의 `server-name` 항목은 삭제됩니다.
-
-| 예전 이름 | 새 이름 |
-|---|---|
-| `give-item-on-join` | `general.give-item-on-join` |
-| `default-sound` | `play.default-sound` |
-| `default-effect` | `play.default-effect` |
-| `effect-size` | `effect.size` |
-| `effect-amount` | `effect.amount` |
-| `effect-low` | `effect.low` |
-| `effect-mid` | `effect.mid` |
-| `effect-high` | `effect.high` |
-| `effect-low-max` | `effect.low-max` |
-| `effect-high-min` | `effect.high-min` |
-| `effect-notes` | `effect.notes` |
-| `effect-window-ms` | `effect.window-ms` |
-| `auto-volume-min` | `auto.volume-min` |
-| `midi-max-kb` | `auto.midi-max-kb` |
-| `midi-max-notes` | `auto.midi-max-notes` |
-| `max-placed-pianos` | `piano.max-placed` |
-| `piano-lock-idle-seconds` | `piano.lock-idle-seconds` |
-| `model-yaw-offset` | `piano.model-yaw-offset` |
-| `anvils` | `piano.anvils` |
-| `stage-default-max-pianos` | `stage.default-max-pianos` |
-| `stage-max-bars` | `stage.max-bars` |
-| `stage-max-ambient` | `stage.max-ambient` |
-| `npc-seat-offset` | `npc.seat-offset` |
-| `itemsadder-export` | `resource-pack.itemsadder-export` |
-| `itemsadder-auto-zip` | `resource-pack.itemsadder-auto-zip` |
-| `smp-link` | `smp.link` |
-| `server-id` | `smp.server-id` |
+0.19.0 이전의 `config.yml`은 서버를 처음 켤 때 섹션 구조로 자동 변환되고 원본은 `config.yml.bak`으로 남습니다. 항목은 `effect-size`가 `effect.size`가 되는 식으로 섹션 아래로 옮겨지고, 구버전의 `server-name` 항목은 삭제됩니다.
 
 ## general
 
@@ -84,7 +32,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 
 ## effect
 
-무대 밖에서 화음을 쳤을 때 나오는 이펙트 설정입니다.
+무대 밖에서 화음을 쳤을 때 나오는 이펙트를 정하는 섹션이고, `effect.low`, `effect.mid`, `effect.high`에 `random`을 넣으면 그 음역은 화음마다 랜덤 이펙트가 나옵니다.
 
 | 항목 | 값 | 기본 | 설명 |
 |---|---|---|---|
@@ -97,8 +45,6 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `effect.high` | 이펙트 이름 | sparkle | range일 때 높은 화음에 쓰는 이펙트 |
 | `effect.low-max` | 0~127 | 51 (D#3) | 화음 평균 MIDI 번호가 이 값 이하면 낮은음 |
 | `effect.high-min` | 0~127 | 76 (E5) | 화음 평균 MIDI 번호가 이 값 이상이면 높은음 |
-
-`effect.low`, `effect.mid`, `effect.high`에 `random`을 넣으면 그 음역은 화음마다 랜덤 이펙트가 나옵니다.
 
 ## auto
 
@@ -146,11 +92,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `npc.defaults.glow-color` | white, yellow, gold, red, light_purple, dark_purple, blue, aqua, green, dark_green, gray, black 등 | white | 발광 색 |
 | `npc.defaults.hand` | 아이템 이름 | '' | 손에 든 아이템. 예: `stick`. 비우면 빈손 |
 
-`npc.defaults`는 모든 NPC의 겉모습 기본값입니다.
-NPC 파일에서 같은 이름의 항목이 `default`면 이 값이 적용됩니다.
-`nametag-text`의 색은 `&a` 같은 & 코드나 `<gold>` 같은 MiniMessage 태그로 넣습니다.
-줄바꿈은 `\n`입니다.
-NPC별 항목은 [NPC 파일](npcs.ko.md) 문서에 있습니다.
+`npc.defaults`는 모든 NPC의 겉모습 기본값이고, [NPC 파일](npcs.ko.md)에서 같은 이름의 항목을 `default`로 둔 NPC에 적용됩니다. `nametag-text`의 색은 `&a` 같은 & 코드나 `<gold>` 같은 MiniMessage 태그로 넣고 줄바꿈은 `\n`으로 적습니다.
 
 ## resource-pack
 
@@ -168,13 +110,7 @@ NPC별 항목은 [NPC 파일](npcs.ko.md) 문서에 있습니다.
 
 ## permissions
 
-권한(퍼미션)마다 기본으로 허용할 대상을 정합니다.
-
-| 값 | 대상 |
-|---|---|
-| `everyone` | 모든 플레이어 |
-| `op` | OP |
-| `none` | 권한 플러그인에서 권한을 따로 받은 플레이어 |
+권한(퍼미션)마다 기본으로 허용할 대상을 정하는 섹션입니다. 값이 `everyone`이면 모든 플레이어에게, `op`면 OP에게 허용되고, `none`이면 권한 플러그인에서 권한을 따로 받은 플레이어만 쓸 수 있습니다. 바꾼 값은 접속 중인 플레이어에게도 바로 적용되지만, 권한 플러그인에서 설정한 값이 있으면 그 값이 우선합니다.
 
 | 항목 | 기본 | 권한 | 설명 |
 |---|---|---|---|
@@ -193,8 +129,6 @@ NPC별 항목은 [NPC 파일](npcs.ko.md) 문서에 있습니다.
 | `permissions.admin` | op | `piano.admin` | 관리 화면과 업데이트 알림 |
 | `permissions.bypass` | none | `piano.bypass` | 다른 사람이 연주 중인 피아노 열기 |
 
-바뀐 값은 접속 중인 플레이어에게도 바로 적용됩니다.
-권한 플러그인에서 설정한 값이 이 기본값보다 우선합니다.
 세부 규칙은 [권한](../permissions.ko.md) 문서에 있습니다.
 
 ## update
@@ -214,12 +148,7 @@ NPC별 항목은 [NPC 파일](npcs.ko.md) 문서에 있습니다.
 | `smp.join-notice` | everyone, op, off | everyone | 접속할 때 채팅에 디스코드 안내를 띄울 대상. op는 OP와 `piano.admin` 권한이 있는 플레이어 |
 | `smp.server-id` | 자동 생성 | | 자동 생성되는 식별자. 수정 금지 |
 
-플레이어가 접속하면 채팅에 Star Music Player 디스코드 안내가 한 번 뜹니다.
-안내는 접속한 본인에게만 보입니다.
-안내를 끄려면 `smp.join-notice`를 `off`로 바꾸고 `/piano reload`로 리로드합니다.
-OP와 `piano.admin` 권한이 있는 플레이어에게만 띄우려면 `op`로 바꿉니다.
-
-400곡이 넘는 음악 MIDI는 Star Music Player 디스코드(<https://discord.gg/zmVwZ4tj48>)에서 받습니다.
+플레이어가 접속하면 본인에게만 보이는 Star Music Player 디스코드 안내가 채팅에 한 번 뜹니다. 이 안내를 끄려면 `smp.join-notice`를 `off`로, OP와 `piano.admin` 권한이 있는 플레이어에게만 띄우려면 `op`로 바꾸고 `/piano reload`를 입력합니다. 400곡이 넘는 음악 MIDI는 Star Music Player 디스코드(<https://discord.gg/zmVwZ4tj48>)에서 받습니다.
 
 ## 전체 구조
 

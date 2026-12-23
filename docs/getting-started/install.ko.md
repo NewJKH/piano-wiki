@@ -16,9 +16,9 @@
 
 ## 리소스팩
 
-피아노 화면, 건반, 악기 소리, 피아노 모델은 `Piano-resourcepack-0.24.0.zip`에 들어 있습니다.
+피아노 화면, 건반, 악기 소리, 피아노 모델은 리소스팩 `Piano-resourcepack-0.24.0.zip`에 들어 있습니다. 이 팩은 플러그인 jar 안에 함께 들어 있어서, 따로 올리지 않아도 플러그인이 플레이어에게 보내 줍니다.
 
-리소스팩은 플러그인 jar 안에 들어 있어서 따로 올리지 않아도 플러그인이 플레이어에게 보내 줍니다.
+보내는 방법은 `resource-pack.mode`로 정합니다. 기본값 `auto`는 ItemsAdder, Nexo, Oraxen 순서로 확인해 설치된 플러그인의 팩에 합치고, 셋 다 없으면 `send`로 동작합니다.
 
 | 방법 | `resource-pack.mode` | 설명 |
 |---|---|---|
@@ -28,14 +28,9 @@
 | Oraxen | `oraxen` | 팩 내용을 Oraxen의 `pack/assets`에 넣음 |
 | 끔 | `off` | 아무것도 하지 않음 |
 
-기본값 `auto`는 ItemsAdder, Nexo, Oraxen 순서로 확인해서 설치된 플러그인의 팩에 합칩니다.
-셋 다 없으면 `send`로 동작합니다.
-
 ### 플러그인이 보냄
 
-서버 팩과 별개인 추가 팩으로 보내므로 `server.properties`에 이미 다른 리소스팩이 있어도 같이 적용됩니다.
-팩 파일은 플러그인 내장 웹 서버가 내려 주므로 방화벽과 공유기에서 TCP 포트 8163을 열어야 합니다.
-포트를 열 수 없으면 팩 zip을 외부에 올리고 그 주소를 `resource-pack.url`에 적습니다.
+팩 파일은 플러그인 내장 웹 서버가 내려 주므로 방화벽과 공유기에서 TCP 포트 8163을 열어야 합니다. 포트를 열 수 없으면 팩 zip을 외부에 올리고 그 주소를 `resource-pack.url`에 적습니다. 서버 팩과 별개인 추가 팩으로 보내기 때문에 `server.properties`에 이미 다른 리소스팩이 있어도 둘이 같이 적용됩니다.
 
 | 항목 | 값 | 기본 | 설명 |
 |---|---|---|---|
@@ -46,9 +41,7 @@
 | `resource-pack.url-sha1` | SHA-1 | '' | 외부 팩 파일의 SHA-1 |
 | `resource-pack.required` | true, false | false | 팩을 거절한 플레이어를 킥함 |
 
-포트가 이미 사용 중이면 콘솔에 경고가 찍히고 팩을 보내지 않습니다.
-추가 팩 전송은 서버 1.20.3 이상에서 동작합니다.
-플레이어가 팩을 받지 못하면 콘솔에 그 플레이어 이름과 상태가 찍힙니다.
+포트가 이미 사용 중이면 콘솔에 경고가 찍히고 팩이 전송되지 않습니다. 플레이어가 팩을 받지 못하면 콘솔에 그 플레이어 이름과 상태가 찍힙니다. 추가 팩 전송은 서버 1.20.3 이상에서 동작합니다.
 
 !!! warning
     리소스팩이 없으면 건반이 보이지 않고 소리도 나지 않습니다.
@@ -58,18 +51,18 @@
 
 ### ItemsAdder
 
-서버에 ItemsAdder가 있으면 플러그인이 jar 안의 리소스팩을 `plugins/ItemsAdder/contents/piano/resourcepack/assets/`에 풉니다.
+서버에 ItemsAdder가 있으면 플러그인이 jar 안의 리소스팩을 `plugins/ItemsAdder/contents/piano/resourcepack/assets/`에 풉니다. 내보내기는 플러그인 jar가 바뀌었을 때만 서버 시작 5초 뒤에 이뤄지며, 수동으로 다시 내보내려면 `/piano iaexport`(권한 `piano.place`)를 입력합니다.
 
 | 항목 | 값 | 기본 | 설명 |
 |---|---|---|---|
-| 내보내는 시점 | | | 서버 시작 5초 뒤, 플러그인 jar가 바뀌었을 때만 |
-| `/piano iaexport` | | | 수동 내보내기 (권한 `piano.place`) |
 | `resource-pack.itemsadder-export` | true, false | true | 자동 내보내기 |
 | `resource-pack.itemsadder-auto-zip` | true, false | true | 내보낸 뒤 ItemsAdder의 `iazip` 실행 |
 
 `itemsadder-auto-zip`이 `false`이면 콘솔에서 `iazip`을 직접 실행합니다.
 
 ### 팩이 바꾸는 범위
+
+다른 리소스팩과 겹치는지 확인할 때 보는 목록입니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -91,8 +84,6 @@
 | `plugins/Piano/stages/<이름>.yml` | 무대마다 파일 하나 |
 | `plugins/Piano/npcs/<이름>.yml` | NPC마다 파일 하나 |
 
-`songs` 폴더가 처음 만들어질 때 곡 `twinkle`이 들어갑니다.
-
 ## 첫 실행
 
 1. 서버를 켭니다.
@@ -101,6 +92,4 @@
 4. 키보드를 영문 입력 상태로 둡니다.
 5. `/piano`를 입력합니다.
 
-피아노 소리는 "주크박스/소리 블록" 음량 슬라이더를 따릅니다.
-
-다음 문서는 [첫 피아노](first-piano.ko.md)입니다.
+피아노 소리는 "주크박스/소리 블록" 음량 슬라이더를 따릅니다. 피아노를 설치하고 회수하는 방법은 [첫 피아노](first-piano.ko.md)에 있습니다.
