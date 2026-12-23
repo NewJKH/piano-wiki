@@ -11,20 +11,43 @@
 
 ## Plugin
 
-1. Put `Piano-0.23.8.jar` in the server's `plugins` folder.
+1. Put `Piano-0.24.0.jar` in the server's `plugins` folder.
 2. Start the server.
 
 ## Resource pack
 
-`Piano-resourcepack-0.23.8.zip` holds the piano screen, the keys, the instrument sounds and the piano model.
+`Piano-resourcepack-0.24.0.zip` holds the piano screen, the keys, the instrument sounds and the piano model.
 
-Distribute it in one of three ways.
+The resource pack is inside the plugin jar, so the plugin delivers it to the players without a separate upload.
 
-| Method | Description |
-|---|---|
-| Server resource pack | Set the zip as `resource-pack` in `server.properties` |
-| ItemsAdder | The plugin exports the pack contents to the ItemsAdder folder |
-| Manual | Put the zip in the client's `resourcepacks` folder and enable it in the options |
+| Method | `resource-pack.mode` | Description |
+|---|---|---|
+| Sent by the plugin | `send` | The plugin sends it as an extra pack |
+| ItemsAdder | `itemsadder` | The pack contents are exported to the ItemsAdder folder |
+| Nexo | `nexo` | The pack is put into Nexo's `pack/external_packs` |
+| Oraxen | `oraxen` | The pack contents are put into Oraxen's `pack/assets` |
+| Off | `off` | Nothing is done |
+
+The default `auto` merges into the pack of ItemsAdder, Nexo or Oraxen, in that order, when one is installed, and works as `send` when none is.
+
+### Sent by the plugin
+
+The plugin sends an extra pack of its own next to the server pack, so it also works when `server.properties` already has another resource pack.
+A web server inside the plugin serves the pack file, so TCP port 8163 must be open in the firewall and the router.
+If the port cannot be opened, upload the pack zip elsewhere and put its address in `resource-pack.url`.
+
+| Key | Values | Default | Description |
+|---|---|---|---|
+| `resource-pack.host` | true, false | true | Serves the pack from the web server inside the plugin |
+| `resource-pack.port` | port | 8163 | Port of the web server |
+| `resource-pack.public-address` | auto, domain, IP | auto | Address the players download from, auto uses the address each player typed to join |
+| `resource-pack.url` | address | '' | External pack address, the web server is not started when set |
+| `resource-pack.url-sha1` | SHA-1 | '' | SHA-1 of the external pack file |
+| `resource-pack.required` | true, false | false | Kicks players who decline the pack |
+
+If the port is already in use, the console shows a warning and no pack is sent.
+Sending an extra pack works on server 1.20.3 and newer.
+When a player does not get the pack, the console shows the player's name and the status.
 
 !!! warning
     Without the resource pack the keys are not visible and no sound plays.

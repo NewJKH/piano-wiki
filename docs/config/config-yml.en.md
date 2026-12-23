@@ -154,6 +154,13 @@ The keys of each NPC are in [NPC files](npcs.en.md).
 
 | Key | Values | Default | Description |
 |---|---|---|---|
+| `resource-pack.mode` | auto, send, itemsadder, nexo, oraxen, off | auto | How the resource pack reaches the players |
+| `resource-pack.host` | true, false | true | With `send`, serves the pack from the web server inside the plugin |
+| `resource-pack.port` | port | 8163 | Port of the pack web server |
+| `resource-pack.public-address` | auto, domain, IP | auto | Address the players download the pack from |
+| `resource-pack.url` | address | '' | External pack address, the web server is not started when set |
+| `resource-pack.url-sha1` | SHA-1 | '' | SHA-1 of the external pack file |
+| `resource-pack.required` | true, false | false | Kicks players who decline the pack |
 | `resource-pack.itemsadder-export` | true, false | true | Exports the resource pack contents to the ItemsAdder folder when ItemsAdder is installed |
 | `resource-pack.itemsadder-auto-zip` | true, false | true | Runs ItemsAdder's `/iazip` after the export |
 
@@ -260,6 +267,13 @@ npc:
     glow-color: white
     hand: ''
 resource-pack:
+  mode: auto
+  host: true
+  port: 8163
+  public-address: auto
+  url: ''
+  url-sha1: ''
+  required: false
   itemsadder-export: true
   itemsadder-auto-zip: true
 permissions:

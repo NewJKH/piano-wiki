@@ -154,6 +154,13 @@ NPC별 항목은 [NPC 파일](npcs.ko.md)에 있습니다.
 
 | 항목 | 값 | 기본 | 설명 |
 |---|---|---|---|
+| `resource-pack.mode` | auto, send, itemsadder, nexo, oraxen, off | auto | 리소스팩을 플레이어에게 전달하는 방법 |
+| `resource-pack.host` | true, false | true | `send`일 때 플러그인 안의 웹 서버로 팩을 내려 줌 |
+| `resource-pack.port` | 포트 | 8163 | 팩 웹 서버 포트 |
+| `resource-pack.public-address` | auto, 도메인, IP | auto | 플레이어가 팩을 받는 주소 |
+| `resource-pack.url` | 주소 | '' | 외부 팩 주소, 적으면 웹 서버를 켜지 않음 |
+| `resource-pack.url-sha1` | SHA-1 | '' | 외부 팩 파일의 SHA-1 |
+| `resource-pack.required` | true, false | false | 팩을 거절한 플레이어를 내보냄 |
 | `resource-pack.itemsadder-export` | true, false | true | ItemsAdder가 있으면 리소스팩 내용을 ItemsAdder 폴더로 내보냄 |
 | `resource-pack.itemsadder-auto-zip` | true, false | true | 내보낸 뒤 ItemsAdder의 `/iazip` 자동 실행 |
 
@@ -260,6 +267,13 @@ npc:
     glow-color: white
     hand: ''
 resource-pack:
+  mode: auto
+  host: true
+  port: 8163
+  public-address: auto
+  url: ''
+  url-sha1: ''
+  required: false
   itemsadder-export: true
   itemsadder-auto-zip: true
 permissions:

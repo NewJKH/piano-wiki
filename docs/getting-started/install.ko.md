@@ -11,20 +11,43 @@
 
 ## 플러그인
 
-1. `Piano-0.23.8.jar`를 서버의 `plugins` 폴더에 넣습니다.
+1. `Piano-0.24.0.jar`를 서버의 `plugins` 폴더에 넣습니다.
 2. 서버를 켭니다.
 
 ## 리소스팩
 
-피아노 화면, 건반, 악기 소리, 피아노 모델은 `Piano-resourcepack-0.23.8.zip`에 들어 있습니다.
+피아노 화면, 건반, 악기 소리, 피아노 모델은 `Piano-resourcepack-0.24.0.zip`에 들어 있습니다.
 
-배포 방법은 셋 중 하나입니다.
+리소스팩은 플러그인 jar 안에 들어 있어서 따로 올리지 않아도 플러그인이 플레이어에게 전달합니다.
 
-| 방법 | 설명 |
-|---|---|
-| 서버 리소스팩 | `server.properties`의 `resource-pack`에 zip을 지정 |
-| ItemsAdder | 플러그인이 팩 내용을 ItemsAdder 폴더로 내보냄 |
-| 직접 넣기 | zip을 클라이언트의 `resourcepacks` 폴더에 넣고 설정에서 켬 |
+| 방법 | `resource-pack.mode` | 설명 |
+|---|---|---|
+| 플러그인이 보냄 | `send` | 플러그인이 추가 팩으로 직접 보냄 |
+| ItemsAdder | `itemsadder` | 팩 내용을 ItemsAdder 폴더로 내보냄 |
+| Nexo | `nexo` | 팩을 Nexo의 `pack/external_packs`에 넣음 |
+| Oraxen | `oraxen` | 팩 내용을 Oraxen의 `pack/assets`에 넣음 |
+| 끔 | `off` | 아무것도 하지 않음 |
+
+기본값 `auto`는 ItemsAdder, Nexo, Oraxen 순서로 설치된 플러그인의 팩에 합치고 셋 다 없으면 `send`로 동작합니다.
+
+### 플러그인이 보냄
+
+플러그인이 서버 팩과 별개의 추가 팩으로 보내므로 `server.properties`에 이미 다른 리소스팩이 있어도 함께 적용됩니다.
+플러그인 안의 웹 서버가 팩 파일을 내려 주므로 방화벽과 공유기에서 TCP 포트 8163을 열어야 합니다.
+포트를 열 수 없으면 팩 zip을 외부에 올리고 그 주소를 `resource-pack.url`에 적습니다.
+
+| 항목 | 값 | 기본 | 설명 |
+|---|---|---|---|
+| `resource-pack.host` | true, false | true | 플러그인 안의 웹 서버로 팩을 내려 줌 |
+| `resource-pack.port` | 포트 | 8163 | 웹 서버 포트 |
+| `resource-pack.public-address` | auto, 도메인, IP | auto | 플레이어가 팩을 받는 주소, auto는 플레이어가 접속할 때 입력한 주소 |
+| `resource-pack.url` | 주소 | '' | 외부 팩 주소, 적으면 웹 서버를 켜지 않음 |
+| `resource-pack.url-sha1` | SHA-1 | '' | 외부 팩 파일의 SHA-1 |
+| `resource-pack.required` | true, false | false | 팩을 거절한 플레이어를 내보냄 |
+
+포트가 이미 쓰이고 있으면 콘솔에 경고가 나오고 팩을 보내지 않습니다.
+추가 팩 전송은 서버 1.20.3 이상에서 동작합니다.
+플레이어가 팩을 받지 못하면 콘솔에 그 플레이어 이름과 상태가 나옵니다.
 
 !!! warning
     리소스팩이 없으면 건반이 보이지 않고 소리도 나지 않습니다.
