@@ -1,8 +1,7 @@
 # Events
 
 The package is `piano.api.event`.
-All of them are Bukkit events.
-Listen with `@EventHandler`.
+All of them are Bukkit events, received with `@EventHandler`.
 Events fire on the server main thread.
 
 ## List
@@ -16,8 +15,7 @@ Events fire on the server main thread.
 | `PianoSongStopEvent` | After a song has ended or stopped | No |
 | `PianoStageChordEvent` | Just before a stage shows its chord effect | Yes |
 
-Cancellable events implement `Cancellable`.
-Use `isCancelled()` and `setCancelled(boolean)`.
+Cancellable events implement `Cancellable`, so use `isCancelled()` and `setCancelled(boolean)`.
 
 ## PianoNoteEvent
 
@@ -79,13 +77,11 @@ A cancelled song does not start.
 | `getLocation()` | `Location` | Fixed location, a copy<br>`null` for a song that follows a player |
 | `getSong()` | `String` | Song name |
 
-For an NPC's song the player is `null`.
-For an NPC's song the location is where the NPC stands.
+For an NPC's song the player is `null` and the location is where the NPC stands.
 
 ## PianoSongStopEvent
 
-Fires when a song has played to its end.
-It also fires when a song is stopped, replaced by another song, or its player leaves.
+Fires when a song has played to its end, is stopped, is replaced by another song, or its player leaves.
 
 | Method | Returns | Description |
 |---|---|---|

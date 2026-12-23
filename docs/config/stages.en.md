@@ -1,18 +1,20 @@
 # Stage files
 
 The path is `plugins/Piano/stages/<name>.yml`.
-One file is one stage.
-The file name is the stage name.
+One file is one stage, and the file name is the stage name.
 A name is 1 to 16 letters, digits or underscores.
 Changes made by command or on the `/piano admin` screen are saved to this file.
 
 ## Applying changes
 
+The files are read when the server starts and when `/piano reload` is run.
+Changes made by command or on the `/piano admin` screen apply at once.
+
 | Situation | Result |
 |---|---|
-| File saved | Applied automatically within about 5 seconds |
-| New file | Stage created |
-| File deleted | Stage removed |
+| File edited | Applied on the next `/piano reload` |
+| New file | Stage created on the next `/piano reload` |
+| File deleted | Stage removed on the next `/piano reload` |
 | Bad option value | That option keeps its old value, console warning |
 | Coordinate is not a whole number | Previous area kept, console warning |
 | File is not readable as YAML | Previous settings kept |
@@ -47,8 +49,7 @@ The blocks of both corners are inside the area.
 | `anchor.dx`, `anchor.dz` | number | Direction from low notes to high notes |
 
 Delete the `anchor` block to have the place chosen again automatically.
-The automatic place is above a piano placed in the stage.
-Without a piano it is the middle of the stage floor.
+The automatic place is above a piano placed in the stage, or the middle of the stage floor when there is no piano.
 
 ## Options
 
@@ -116,6 +117,5 @@ max-pianos: default
 
 ## Old file
 
-A `stages.yml` from before 0.18.0 is moved to `stages/<name>.yml` on the first start.
-The original is kept as `stages.yml.bak`.
+A `stages.yml` from before 0.18.0 is moved to `stages/<name>.yml` on the first start, and the original is kept as `stages.yml.bak`.
 Nothing is moved when the `stages/` folder already exists.

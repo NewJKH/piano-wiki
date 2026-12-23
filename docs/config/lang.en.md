@@ -1,8 +1,7 @@
 # Language files
 
 The path is `plugins/Piano/lang/<code>.yml`.
-Every text of the plugin comes from these files.
-This covers chat, the action bar, the admin screen, item names, console lines and the comments in config files.
+Every text of the plugin comes from these files, including chat, the action bar, the admin screen, item names, console lines and the comments in config files.
 
 ## Bundled languages
 
@@ -13,10 +12,8 @@ This covers chat, the action bar, the admin screen, item names, console lines an
 | `ja_jp` | Japanese | Machine-translated |
 | `zh_cn` | Simplified Chinese | Machine-translated |
 
-On server start, language files missing from the `lang` folder are written.
-Existing files are not overwritten.
-The file name is the language code.
-Case is ignored.
+On server start, only language files missing from the `lang` folder are written, and existing files are not overwritten.
+The file name is the language code, and case is ignored.
 The encoding is UTF-8.
 
 ## Choosing the language
@@ -30,10 +27,9 @@ Set `general.language` in [config.yml](config-yml.en.md).
 
 ## Lookup order
 
-Each text is looked up in this order.
-The first one found is used.
+Each text is looked up in this order, and the first one found is used.
 
-1. The player's client language. With a language code in `general.language`, that language
+1. The player's client language (with a language code in `general.language`, that language)
 2. The nearest bundled language
 3. `en_us`
 4. `ko_kr`
@@ -47,8 +43,7 @@ The nearest bundled language is chosen by the first two letters of the language 
 | `zh` | `zh_cn` |
 | Other | `en_us` |
 
-At each step the file in the `lang` folder is read first.
-If the file lacks the text, the text bundled in the plugin is read.
+At each step the file in the `lang` folder is read first, and the text bundled in the plugin is read if the file lacks it.
 
 ## Server language
 
@@ -99,11 +94,10 @@ Each is replaced by the MiniMessage below before parsing.
 
 Wrap a title as `<head>Title</head>`.
 
-## Auto reload
+## Applying changes
 
-The plugin checks the `lang` folder every 5 seconds.
-Edited files, new files and deleted files are all picked up.
-No command or restart is needed.
+Language files are read when the server starts and when `/piano reload` is run.
+Edited files, new files and deleted files are all applied by `/piano reload`.
 The console shows this line after a reload.
 
 ```text
@@ -121,23 +115,20 @@ Language files reloaded.
 ## New keys after an update
 
 On server start the files of the four bundled languages are checked.
-Keys missing from a file are appended to its end.
-The appended part starts with the comment `# added by Piano <version>`.
+Keys missing from a file are appended to its end under the comment `# added by Piano <version>`.
 Existing keys and edited values are left as they are.
 Nothing is appended to language files you added yourself.
 
 ## Adding a language
 
 1. Copy `plugins/Piano/lang/en_us.yml`.
-2. Save it under the new code. Example: `fr_fr.yml`
+2. Save it under the new code, such as `fr_fr.yml`.
 3. Translate the values.
-4. Save.
+4. Save, then run `/piano reload`.
 
 Keep the key names, the `{0}` places and the tags.
 The code is the Minecraft client language code in lower case.
 With `auto`, the file is used for players whose client language equals that code.
-The nearest-language rule does not apply to added languages.
-With only `fr_fr.yml`, a player whose client is `fr_ca` sees `en_us`.
-Untranslated keys may be deleted.
-A missing key is shown in `en_us`.
+The nearest-language rule does not apply to added languages, so with only `fr_fr.yml` a player whose client is `fr_ca` sees `en_us`.
+Untranslated keys may be deleted, and a missing key is shown in `en_us`.
 To use the language for every player, put its code in `general.language`.

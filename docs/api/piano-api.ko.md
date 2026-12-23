@@ -27,8 +27,7 @@
 
 ### PianoSession
 
-레코드입니다.
-만든 뒤에는 값이 바뀌지 않습니다.
+만든 뒤에는 값이 바뀌지 않는 레코드입니다.
 
 ```java
 public record PianoSession(String instrument, String effect, int octave, boolean sustain) {}

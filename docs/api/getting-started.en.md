@@ -1,7 +1,6 @@
 # API getting started
 
-The API package is `piano.api`.
-The event package is `piano.api.event`.
+The API package is `piano.api` and the event package is `piano.api.event`.
 `PianoAPI.API_VERSION` is currently `4`.
 
 ## plugin.yml
@@ -24,8 +23,7 @@ Both keys make Piano enable before your plugin.
 ## Build setup
 
 There is no public Maven repository artifact.
-Put `Piano-0.23.6.jar` in the `libs/` folder of the project.
-Reference it as compile-only.
+Put `Piano-0.23.7.jar` in the `libs/` folder of the project and reference it as compile-only.
 Do not include Piano classes in your plugin jar.
 
 === "Maven"
@@ -34,9 +32,9 @@ Do not include Piano classes in your plugin jar.
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.23.6</version>
+      <version>0.23.7</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.23.6.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.23.7.jar</systemPath>
     </dependency>
     ```
 
@@ -47,14 +45,14 @@ Do not include Piano classes in your plugin jar.
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.23.6.jar"))
+        compileOnly(files("libs/Piano-0.23.7.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.23.6.jar')
+        compileOnly files('libs/Piano-0.23.7.jar')
     }
     ```
 
@@ -81,8 +79,7 @@ PianoAPI piano = PianoAPI.get();   // null when Piano is not enabled
 
 - Handle `null` when using `softdepend`.
 - Get the API in or after your plugin's `onEnable`.
-- The service is unregistered when Piano disables.
-- Get the reference again each time it is needed.
+- The service is unregistered when Piano disables, so get the reference again each time it is needed.
 
 ## Version check
 
@@ -106,16 +103,14 @@ if (piano != null && piano.apiVersion() >= 4) {
 ## Compatibility
 
 - Methods and events are only added.
-- `API_VERSION` is raised when something is added.
-- `API_VERSION` is never lowered.
+- `API_VERSION` is raised when something is added and is never lowered.
 - Check `apiVersion()` before using anything newer than version 1.
 - Calling a method the installed Piano does not have throws an error.
 
 ## Threads
 
 !!! warning
-    Call every method on the server main thread only.
-    This includes the methods of `PianoNPC` and `PianoStage`.
+    Call every method, including the methods of `PianoNPC` and `PianoStage`, on the server main thread only.
 
 From an asynchronous task, switch to the main thread first.
 

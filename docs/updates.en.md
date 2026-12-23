@@ -2,8 +2,7 @@
 
 ## Update notice
 
-The plugin checks for a new version.
-It tells the console and the admins when there is one.
+The plugin checks for a new version and tells the console and the admins when there is one.
 It does not download or install the new version.
 
 ## When it checks
@@ -14,8 +13,7 @@ It does not download or install the new version.
 | Every 6 hours after that | Repeated check |
 
 A release counts as new only when its version is higher than the running version.
-A failed check tells nothing.
-The next check tries again.
+A failed check tells nothing and the next check tries again.
 
 ## Who is told
 
@@ -35,8 +33,8 @@ The join notice appears on every join until the new version is installed and the
 
 ## Settings
 
-These are keys of [config.yml](config/config-yml.en.md).
-Neither key is on the `/piano admin` settings screen.
+The two keys below are in [config.yml](config/config-yml.en.md) and not on the `/piano admin` settings screen.
+Run `/piano reload` after editing a value.
 
 | Key | Values | Default | Description |
 |---|---|---|---|
@@ -46,8 +44,7 @@ Neither key is on the `/piano admin` settings screen.
 ## Information sent
 
 The check is one GET request that reads the release information.
-No server information is sent.
-The request contains no server identifier, address, port, player count or player name.
+No server information is sent, and the request contains no server identifier, address, port, player count or player name.
 
 ## How to update
 

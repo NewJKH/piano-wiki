@@ -1,8 +1,7 @@
 # 이벤트
 
 패키지는 `piano.api.event`입니다.
-모두 Bukkit 이벤트입니다.
-`@EventHandler`로 받습니다.
+모두 Bukkit 이벤트이며 `@EventHandler`로 받습니다.
 이벤트는 서버 메인 스레드에서 발생합니다.
 
 ## 목록
@@ -16,8 +15,7 @@
 | `PianoSongStopEvent` | 곡이 끝나거나 멈춘 뒤 | 아니오 |
 | `PianoStageChordEvent` | 무대의 화음 이펙트가 나오기 직전 | 예 |
 
-취소 가능한 이벤트는 `Cancellable`을 구현합니다.
-`isCancelled()`와 `setCancelled(boolean)`을 씁니다.
+취소 가능한 이벤트는 `Cancellable`을 구현하므로 `isCancelled()`와 `setCancelled(boolean)`을 씁니다.
 
 ## PianoNoteEvent
 
@@ -79,13 +77,11 @@
 | `getLocation()` | `Location` | 고정 위치, 복사본<br>플레이어를 따라가는 곡이면 `null` |
 | `getSong()` | `String` | 곡 이름 |
 
-NPC의 곡은 플레이어가 `null`입니다.
-NPC의 곡은 위치가 NPC의 자리입니다.
+NPC의 곡은 플레이어가 `null`이고 위치가 NPC의 자리입니다.
 
 ## PianoSongStopEvent
 
-곡이 끝까지 연주된 경우에 발생합니다.
-곡을 멈춘 경우, 다른 곡으로 바뀐 경우, 플레이어가 나간 경우에도 발생합니다.
+곡이 끝까지 연주된 경우, 곡을 멈춘 경우, 다른 곡으로 바뀐 경우, 플레이어가 나간 경우에 발생합니다.
 
 | 메서드 | 반환 | 설명 |
 |---|---|---|

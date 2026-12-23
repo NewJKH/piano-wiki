@@ -3,8 +3,7 @@
 Every command starts with `/piano`.
 `/piano` needs the permission `piano.use`.
 The Permission column shows what is checked in addition.
-`<>` is a required value.
-`[]` is an optional value.
+`<>` is a required value and `[]` is an optional value.
 An unknown subcommand shows the help.
 
 With another player in `[player]`, `piano.others` is checked instead of the command's own permission.
@@ -98,6 +97,6 @@ Option names and values are in [Stage files](config/stages.en.md).
 | Command | Permission | Description |
 |---|---|---|
 | `/piano admin` | `piano.admin` | Opens the [admin screen](admin-gui.en.md). In game only |
-| `/piano reload` | `piano.reload` | Reads the config file, the placed pianos, the stage files and the NPC files again |
+| `/piano reload` | `piano.reload` | Reads `config.yml`, the placed pianos, the stage files, the NPC files, the language files and the `songs` folder again |
 | `/piano iaexport` | `piano.place` | Exports the resource pack to the ItemsAdder folder again |
 | `/piano debug` | `piano.admin` | Turns the debug log on or off. It writes input and effects to the console |

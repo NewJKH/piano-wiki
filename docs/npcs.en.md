@@ -1,8 +1,7 @@
 # NPCs
 
 A human-shaped NPC plays a song.
-It uses the vanilla mannequin entity.
-No other plugin is needed.
+It uses the vanilla mannequin entity, so no other plugin is needed.
 
 | Item | Value |
 |---|---|
@@ -22,8 +21,7 @@ No other plugin is needed.
 
 - The NPC appears at your position facing your direction.
 - If you look at a placed piano (within 6 blocks), it stands in front of that piano facing the keys.
-- Without a skin it has the default look.
-- A skin of `-` also gives the default look.
+- Without a skin, or with a skin of `-`, it has the default look.
 
 From the console, give the position.
 
@@ -31,8 +29,7 @@ From the console, give the position.
 /piano npc create <name> <skin|-> <world> <x> <y> <z> [direction]
 ```
 
-The direction is a yaw value.
-The default is 0.
+The direction is a yaw value and defaults to 0.
 
 | yaw | Direction |
 |---|---|
@@ -68,8 +65,7 @@ Change the skin later in the NPC screen of `/piano admin` or in `skin` in the NP
 
 - Changing the song while playing restarts with the new song.
 - The start and end are in seconds or minutes:seconds.
-- Without an end the section runs to the end of the song.
-- The end must be after the start.
+- The end must be after the start, and without an end the section runs to the end of the song.
 - A section changed while playing applies from the next play.
 - The part names can also be written as `전체`, `반주`, `메인`, `부분`.
 
@@ -85,8 +81,7 @@ The melody and accompaniment rule is in [Auto play and MIDI](auto-play.en.md).
 | `/piano npc stop all` | Stops every NPC |
 | `/piano npc loop <name> [on\|off]` | Loop, toggles without a value |
 
-- The NPC stops 2 seconds after the song ends.
-- With loop on it plays again from the start.
+- The NPC stops 2 seconds after the song ends, or plays again from the start with loop on.
 - An NPC that was looping keeps playing after a server restart.
 
 Example of two NPCs sharing the parts.
@@ -114,8 +109,7 @@ Example of two NPCs sharing the parts.
 | `/piano npc remove <name>` | Delete |
 | `/piano npc list` | List |
 
-- Outside a stage only players within `range` blocks hear it.
-- The sound gets quieter toward the edge.
+- Outside a stage only players within `range` blocks hear it, and the sound gets quieter toward the edge.
 - Inside a [stage](stages.en.md) the NPC is heard across the whole stage regardless of `range`.
 - Inside a stage the stage's effect replaces the NPC's effect.
 - Instrument and effect names are the same as in [Playing](playing.en.md).
@@ -126,8 +120,8 @@ Example of two NPCs sharing the parts.
 
 ## Options
 
-Keys of the NPC file `plugins/Piano/npcs/<name>.yml`.
-Values changed by commands and `/piano admin` are saved in the same file.
+These are keys of the NPC file `plugins/Piano/npcs/<name>.yml`, where values changed by commands and `/piano admin` are also saved.
+Values edited in the file are read when the server starts and when `/piano reload` is run.
 
 | Option | Values | Default | Description |
 |---|---|---|---|
@@ -161,8 +155,7 @@ The appearance options are `nametag` through `hand`.
 
 - A value of `default` follows the key of the same name in `npc.defaults` in `config.yml`.
 - The defaults in the table above are the initial values of `npc.defaults`.
-- Appearance options have no command.
-- Change them in the NPC file, in the NPC screen of `/piano admin`, or in `npc.defaults`.
+- Appearance options have no command and are changed in the NPC file, in the NPC screen of `/piano admin`, or in `npc.defaults`.
 
 | Item | Rule |
 |---|---|

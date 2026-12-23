@@ -1,9 +1,8 @@
 # Admin screen
 
-Open it with `/piano admin`.
-It opens in game only.
+Open it with `/piano admin`, in game only.
 It needs the permission `piano.admin`.
-Changes on the screen are saved to the same files as commands.
+Changes on the screen apply at once and are saved to the same files as commands.
 Button names on this page are the `en_us` texts.
 
 ## Click rules
@@ -21,8 +20,7 @@ The arrow "Back" returns to the previous screen.
 
 ## Chat prompts
 
-Some buttons take a value from chat.
-The screen closes for the input.
+Some buttons take a value from chat and the screen closes for the input.
 What you type is not posted to chat.
 Type `cancel` or `취소` to stop.
 
@@ -63,9 +61,7 @@ Given by "New stage" and "Set the area again".
 | Left click a block | Marks the first corner |
 | Right click a block | Marks the second corner |
 
-With both corners marked, the stage is created or its area is changed.
-The wand disappears.
-The screen of that stage opens.
+With both corners marked, the stage is created or its area is changed, the wand disappears and the screen of that stage opens.
 If the corners differ in height by less than 4 blocks, 8 blocks are added upward.
 Corners in different worlds have to be marked again.
 Blocks do not break while you hold the wand.
@@ -142,8 +138,7 @@ Meanings and allowed values are in [NPC files](config/npcs.en.md).
 | Glow colour | `glow-color` | Left next colour, right previous colour. Includes default |
 | Item in hand | `hand` | Left click is the item in your hand. Right click is an empty hand. Shift+click is default |
 
-The format of a section range is `start end`.
-Values are seconds or min:sec. Example: `0:30 1:15`
+The format of a section range is `start end`, with values in seconds or min:sec such as `0:30 1:15`.
 Without the end the section runs to the end of the song.
 "(follows default)" comes after an appearance value that is `default`.
 
@@ -166,13 +161,11 @@ Without the end the section runs to the end of the song.
 
 Without songs a "No songs" notice is shown.
 Opened from "Song" on the NPC screen, the same list opens as "Choose a song".
-There a click on a song sets it as the song of that NPC.
-There "Back" is the NPC screen.
+There a click on a song sets it as the song of that NPC and "Back" is the NPC screen.
 
 ## Settings
 
-Changes the keys of `config.yml`.
-A change is saved to `config.yml` at once.
+This screen changes the keys of `config.yml` and saves each change to `config.yml` at once.
 The meanings are in [config.yml](config/config-yml.en.md).
 For numbers, left click goes up, right click goes down, Shift is 5 times as much.
 The range in brackets is what the screen allows.
@@ -212,8 +205,7 @@ A change to a permission applies at once to players who are online.
 
 ## File-only settings
 
-These keys are not on the settings screen.
-Edit them in `config.yml`.
+These keys are not on the settings screen, so edit them in `config.yml` and run `/piano reload`.
 
 | Key |
 |---|

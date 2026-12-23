@@ -16,8 +16,7 @@ Permissions `piano.place` and `piano.use` are required.
 
 Step 4 seats the character at the keys and the view circles the piano.
 
-Step 7 removes the piano.
-The placeable item returns to the inventory.
+Step 7 removes the piano and returns the placeable item to the inventory.
 
 ### Placement rules
 
@@ -39,8 +38,7 @@ Use this from the console or a command block.
 /piano place <world> <x> <y> <z> [south|west|north|east]
 ```
 
-The direction is the side the keys face.
-The default is `south`.
+The direction is the side the keys face and defaults to `south`.
 
 ### Taking back and removing
 
@@ -70,8 +68,7 @@ Marked positions are saved in `piano.anvils` in `config.yml`.
 
 ## Piano item
 
-The piano item looks like a note block.
-Right-clicking with it in hand opens the piano screen.
+The piano item looks like a note block and opens the piano screen on a right-click with it in hand.
 
 | Item | Details |
 |---|---|

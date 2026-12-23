@@ -1,7 +1,6 @@
 # API 시작하기
 
-API 패키지는 `piano.api`입니다.
-이벤트 패키지는 `piano.api.event`입니다.
+API 패키지는 `piano.api`이고 이벤트 패키지는 `piano.api.event`입니다.
 현재 `PianoAPI.API_VERSION`은 `4`입니다.
 
 ## plugin.yml
@@ -24,8 +23,7 @@ softdepend: [Piano]
 ## 빌드 설정
 
 공개 Maven 저장소 아티팩트는 없습니다.
-`Piano-0.23.6.jar`를 프로젝트의 `libs/` 폴더에 둡니다.
-컴파일 전용으로 참조합니다.
+`Piano-0.23.7.jar`를 프로젝트의 `libs/` 폴더에 두고 컴파일 전용으로 참조합니다.
 Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
 
 === "Maven"
@@ -34,9 +32,9 @@ Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.23.6</version>
+      <version>0.23.7</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.23.6.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.23.7.jar</systemPath>
     </dependency>
     ```
 
@@ -47,14 +45,14 @@ Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.23.6.jar"))
+        compileOnly(files("libs/Piano-0.23.7.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.23.6.jar')
+        compileOnly files('libs/Piano-0.23.7.jar')
     }
     ```
 
@@ -81,8 +79,7 @@ PianoAPI piano = PianoAPI.get();   // Piano가 켜져 있지 않으면 null
 
 - `softdepend`로 쓰면 `null`을 처리합니다.
 - 내 플러그인의 `onEnable` 이후에 얻습니다.
-- Piano가 꺼지면 서비스 등록이 풀립니다.
-- 참조는 필요할 때 다시 얻습니다.
+- Piano가 꺼지면 서비스 등록이 풀리므로 참조는 필요할 때 다시 얻습니다.
 
 ## 버전 확인
 
@@ -106,16 +103,14 @@ if (piano != null && piano.apiVersion() >= 4) {
 ## 호환 규칙
 
 - 메서드와 이벤트는 추가만 됩니다.
-- `API_VERSION`은 추가가 있을 때 올라갑니다.
-- `API_VERSION`은 내려가지 않습니다.
+- `API_VERSION`은 추가가 있을 때 올라가고 내려가지 않습니다.
 - 버전 1보다 새로운 기능은 `apiVersion()`을 확인한 뒤 씁니다.
 - 설치된 Piano에 없는 메서드를 부르면 오류가 납니다.
 
 ## 스레드 규칙
 
 !!! warning
-    모든 메서드는 서버 메인 스레드에서만 호출합니다.
-    `PianoNPC`와 `PianoStage`의 메서드도 같습니다.
+    `PianoNPC`와 `PianoStage`의 메서드를 포함한 모든 메서드는 서버 메인 스레드에서만 호출합니다.
 
 비동기 작업 안에서는 메인 스레드로 넘깁니다.
 

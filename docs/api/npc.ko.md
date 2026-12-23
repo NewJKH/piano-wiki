@@ -3,8 +3,7 @@
 `piano.api.PianoNPC` 인터페이스입니다.
 API 버전 2부터 있습니다.
 `PianoAPI.npc(String)` 또는 `PianoAPI.createNpc(String, Location, String)`으로 얻습니다.
-바꾼 값은 바로 저장됩니다.
-저장된 값은 재시작 뒤에도 남습니다.
+바꾼 값은 바로 저장되어 재시작 뒤에도 남습니다.
 모든 메서드는 서버 메인 스레드에서 호출합니다.
 
 ## 메서드
@@ -51,8 +50,7 @@ API 버전 2부터 있습니다.
 
 ## 겉모습 옵션
 
-`getLook`과 `setLook`의 `option`에 쓰는 이름입니다.
-값은 모두 문자열입니다.
+`getLook`과 `setLook`의 `option`에 쓰는 이름이며 값은 모두 문자열입니다.
 
 | 옵션 | 값 | 설명 |
 |---|---|---|

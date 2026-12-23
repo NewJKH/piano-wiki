@@ -50,11 +50,10 @@ permissions:
 | `op` | OPs |
 | `none` | Players given the permission by a permission plugin. Not given to OPs by default |
 
-A saved file is applied within about 5 seconds.
-The change applies at once to players who are online.
-The settings screen of the [admin screen](admin-gui.en.md) has a button for each permission.
-A value other than these three keeps the old value.
-The console shows a warning.
+The `permissions` section of `config.yml` is read when the server starts and when `/piano reload` is run.
+The values read apply at once to players who are online.
+The settings screen of the [admin screen](admin-gui.en.md) has a button for each permission, and a change made there applies at once.
+A value other than these three keeps the old value and the console shows a warning.
 
 ## Permission plugins
 
@@ -62,10 +61,8 @@ A permission given to or taken from a player or group in a permission plugin tak
 
 ## Commands on another player
 
-A name in the player position that is not your own name targets another player.
-Case is ignored.
-In that case `piano.others` is checked instead of the command's own permission.
-The same check applies from the console.
+A name in the player position that is not your own name targets another player, and case is ignored.
+In that case `piano.others` is checked instead of the command's own permission, also from the console.
 
 | Command | Yourself | Another player |
 |---|---|---|
@@ -86,5 +83,4 @@ You do not have permission. (piano.others)
 ## Known limit
 
 !!! warning
-    The keys inside the piano screen do not check `piano.sustain` or `piano.sound`.
-    These keys are Space (sustain) and `[`, `]` (instrument).
+    The Space (sustain) and `[`, `]` (instrument) keys inside the piano screen do not check `piano.sustain` or `piano.sound`.

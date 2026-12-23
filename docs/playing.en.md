@@ -1,7 +1,6 @@
 # Playing
 
-The piano screen is the anvil screen.
-While it is open, typed characters are read as keys.
+The piano screen is the anvil screen, and while it is open typed characters are read as keys.
 Play with English input.
 
 ## Opening and closing
@@ -11,8 +10,7 @@ Play with English input.
 | Open | `/piano`, right-click with the piano item, right-click a placed piano, right-click a marked anvil |
 | Close | ESC, `/piano close` |
 
-The inventory is stored away while the piano is open.
-It returns on close.
+The inventory is stored away while the piano is open and returns on close.
 
 ## Control keys
 
@@ -55,8 +53,7 @@ Middle C (C4, MIDI 60) is `t`.
 | Default (0) | C2 – C7 | A0 – C5 | C3 – C8 |
 | `=` once (+1) | C3 – C8 | C1 – C6 | C4 – C8 |
 
-In the default state A0 is `,` then `6`.
-C8 is `.` then `m`.
+In the default state A0 is `,` then `6` and C8 is `.` then `m`.
 
 ## Sustain
 
@@ -75,8 +72,7 @@ Toggle with Space or `/piano sustain`.
 
 Change with `/piano sound <name>` or with `[` / `]` while playing.
 `/piano sound` alone shows the list.
-The chosen instrument is saved on the player.
-A player who has never chosen one uses `play.default-sound` (default `grand`).
+The chosen instrument is saved on the player, and a player who has never chosen one uses `play.default-sound` (default `grand`).
 
 | Name | Instrument |
 |---|---|
@@ -98,8 +94,7 @@ A player who has never chosen one uses `play.default-sound` (default `grand`).
 
 Choose with `/piano effect <name>`.
 `/piano effect` alone shows the list.
-The chosen effect is saved on the player.
-A player who has never chosen one uses `play.default-effect` (default `range`).
+The chosen effect is saved on the player, and a player who has never chosen one uses `play.default-effect` (default `range`).
 
 | Name | Effect |
 |---|---|
@@ -142,19 +137,15 @@ Inside a [stage](stages.en.md) the stage's effect replaces the player's effect.
 | Below the keyboard | Control key hints |
 
 - Outside a stage it reads `Stage : X`.
-- The count is the number of players who hear the piano.
-- On a stage it counts the players inside the stage.
-- Outside a stage it counts the players within 64 blocks.
-- The player at the piano is included.
+- The count is the number of players who hear the piano, including the player at the piano.
+- On a stage it counts the players inside the stage, and outside a stage the players within 64 blocks.
 
 ## Seat and view
 
-Right-clicking a placed piano seats the player at the keys.
-The view slowly circles the piano.
+Right-clicking a placed piano seats the player at the keys and the view slowly circles the piano.
 Closing the screen stands the player up and returns the view.
 
-- While the view circles, the player sees a copy of their own character on the seat.
-- Other players see the real character.
+- While the view circles, the player sees a copy of their own character on the seat and other players see the real character.
 - `/piano`, the piano item and marked anvils do not seat the player.
 - The settings are `piano.sit` and `piano.camera` in [config.yml](config/config-yml.en.md).
 

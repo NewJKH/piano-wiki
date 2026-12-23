@@ -1,17 +1,19 @@
 # config.yml
 
 The path is `plugins/Piano/config.yml`.
-Every key has a comment that describes it.
-The comments are written in the server language.
+Every key has a comment in the server language that describes it.
 
 ## Applying changes
 
+Edit the file, then run `/piano reload` to apply it.
+Changes made with commands or on the `/piano admin` settings screen apply at once and are saved to the same file.
+
 | Situation | Result |
 |---|---|
-| File saved | Applied automatically within about 5 seconds |
-| `/piano reload` | Applied at once |
+| Server start | File is read |
+| File edited, then `/piano reload` | Applied |
+| Change by command or on the `/piano admin` settings screen | Applied at once, saved to the same file |
 | Bad value | That key keeps its old value, console warning |
-| Change on the `/piano admin` settings screen | Saved to the same file at once |
 
 The console warning for a bad value:
 
@@ -30,8 +32,7 @@ These values are bad values.
 ## Migration from the old format
 
 A `config.yml` from before 0.19.0 has flat keys without sections.
-The plugin moves these keys into sections once, on the first start.
-The original is kept as `config.yml.bak`.
+The plugin moves these keys into sections once, on the first start, and keeps the original as `config.yml.bak`.
 An existing `config.yml.bak` is not overwritten.
 The old `server-name` key is removed.
 
@@ -145,10 +146,8 @@ The options of each stage are in [Stage files](stages.en.md).
 | `npc.defaults.glow-color` | white, yellow, gold, red, light_purple, dark_purple, blue, aqua, green, dark_green, gray, black and others | white | Colour of the glow |
 | `npc.defaults.hand` | item name | '' | Item in the hand. Example: `stick`. Empty means nothing |
 
-`npc.defaults` holds the appearance defaults of every NPC.
-A key of the same name in an NPC file follows this value when it is `default`.
-Colour `nametag-text` with & codes such as `&a` or MiniMessage such as `<gold>`.
-Split lines with `\n`.
+`npc.defaults` holds the appearance defaults of every NPC, and a key of the same name in an NPC file follows this value when it is `default`.
+Colour `nametag-text` with & codes such as `&a` or MiniMessage such as `<gold>`, and split lines with `\n`.
 The keys of each NPC are in [NPC files](npcs.en.md).
 
 ## resource-pack
@@ -185,7 +184,7 @@ Sets who gets each permission by default.
 | `permissions.admin` | op | `piano.admin` | Admin screen and update notices |
 | `permissions.bypass` | none | `piano.bypass` | Open a piano someone else is playing |
 
-A change applies at once to players who are online.
+An applied change takes effect at once for players who are online.
 A permission plugin takes precedence over these defaults.
 The detailed rules are in [Permissions](../permissions.en.md).
 
@@ -206,8 +205,7 @@ The behaviour is in [Updates](../updates.en.md).
 | `smp.join-notice` | everyone, op, off | everyone | Who gets the Discord notice in chat on join. op means OPs and players with `piano.admin` |
 | `smp.server-id` | generated | | Identifier made automatically. Do not change it |
 
-Over 400 music MIDI files are available from Star Music Player.
-Discord: <https://discord.gg/zmVwZ4tj48>
+Over 400 music MIDI files are available from the Star Music Player Discord (<https://discord.gg/zmVwZ4tj48>).
 
 ## Full structure
 

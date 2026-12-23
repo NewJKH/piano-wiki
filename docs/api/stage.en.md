@@ -23,8 +23,7 @@ Call every method on the server main thread.
 
 ## Options
 
-Names for the `option` argument of `get` and `set`.
-All values are strings.
+Names for the `option` argument of `get` and `set`, with every value a string.
 See [Stages](../stages.en.md) for the meaning and default of each option.
 
 | Option | Value | Description |

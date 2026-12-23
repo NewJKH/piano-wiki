@@ -27,8 +27,7 @@ A note that sounds inside a stage is heard only by players inside that stage.
 
 ### PianoSession
 
-A record.
-Its values do not change after it is taken.
+A record whose values do not change after it is taken.
 
 ```java
 public record PianoSession(String instrument, String effect, int octave, boolean sustain) {}

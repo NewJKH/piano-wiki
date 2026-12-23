@@ -3,8 +3,7 @@
 The `piano.api.PianoNPC` interface.
 Since API version 2.
 Get one from `PianoAPI.npc(String)` or `PianoAPI.createNpc(String, Location, String)`.
-Changes are saved at once.
-Saved values survive restarts.
+Changes are saved at once and survive restarts.
 Call every method on the server main thread.
 
 ## Methods
@@ -51,8 +50,7 @@ The `PianoNPC.Part` enum.
 
 ## Appearance options
 
-Names for the `option` argument of `getLook` and `setLook`.
-All values are strings.
+Names for the `option` argument of `getLook` and `setLook`, with every value a string.
 
 | Option | Value | Description |
 |---|---|---|

@@ -1,17 +1,19 @@
 # config.yml
 
 경로는 `plugins/Piano/config.yml`입니다.
-항목마다 설명이 주석으로 붙습니다.
-주석은 서버 언어로 적힙니다.
+항목마다 서버 언어로 적힌 설명 주석이 붙습니다.
 
 ## 반영
 
+파일을 고친 뒤 `/piano reload`를 실행하면 반영됩니다.
+명령어와 `/piano admin` 설정 화면의 변경은 바로 반영되고 같은 파일에 저장됩니다.
+
 | 상황 | 동작 |
 |---|---|
-| 파일 저장 | 약 5초 안에 자동 반영 |
-| `/piano reload` | 즉시 반영 |
+| 서버 시작 | 파일을 읽음 |
+| 파일 수정 후 `/piano reload` | 반영 |
+| 명령어, `/piano admin` 설정 화면에서 변경 | 즉시 반영, 같은 파일에 저장 |
 | 값이 맞지 않음 | 그 항목만 이전 값 유지, 콘솔 경고 |
-| `/piano admin` 설정 화면에서 변경 | 같은 파일에 즉시 저장 |
 
 맞지 않는 값의 콘솔 경고입니다.
 
@@ -30,8 +32,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 ## 예전 형식 이전
 
 0.19.0 이전의 `config.yml`은 항목이 분류 없이 평평하게 놓여 있습니다.
-플러그인은 처음 켤 때 한 번 이 항목을 분류별 항목으로 옮깁니다.
-원본은 `config.yml.bak`으로 남습니다.
+플러그인은 처음 켤 때 한 번 이 항목을 분류별 항목으로 옮기고 원본을 `config.yml.bak`으로 남깁니다.
 `config.yml.bak`이 이미 있으면 덮어쓰지 않습니다.
 예전의 `server-name` 항목은 삭제됩니다.
 
@@ -145,10 +146,8 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `npc.defaults.glow-color` | white, yellow, gold, red, light_purple, dark_purple, blue, aqua, green, dark_green, gray, black 등 | white | 발광 색 |
 | `npc.defaults.hand` | 아이템 이름 | '' | 손에 든 아이템. 예: `stick`. 비우면 빈손 |
 
-`npc.defaults`는 모든 NPC의 겉모습 기본값입니다.
-NPC 파일에서 같은 이름의 항목이 `default`이면 이 값을 따릅니다.
-`nametag-text`의 색은 `&a` 같은 & 코드 또는 `<gold>` 같은 MiniMessage로 적습니다.
-줄은 `\n`으로 나눕니다.
+`npc.defaults`는 모든 NPC의 겉모습 기본값이며, NPC 파일에서 같은 이름의 항목이 `default`이면 이 값을 따릅니다.
+`nametag-text`의 색은 `&a` 같은 & 코드 또는 `<gold>` 같은 MiniMessage로 적고 줄은 `\n`으로 나눕니다.
 NPC별 항목은 [NPC 파일](npcs.ko.md)에 있습니다.
 
 ## resource-pack
@@ -185,7 +184,7 @@ NPC별 항목은 [NPC 파일](npcs.ko.md)에 있습니다.
 | `permissions.admin` | op | `piano.admin` | 관리 화면과 업데이트 알림 |
 | `permissions.bypass` | none | `piano.bypass` | 다른 사람이 연주 중인 피아노 열기 |
 
-변경은 접속해 있는 플레이어에게도 바로 적용됩니다.
+반영된 변경은 접속해 있는 플레이어에게도 바로 적용됩니다.
 권한 플러그인의 설정이 이 기본값보다 우선합니다.
 세부 규칙은 [권한](../permissions.ko.md)에 있습니다.
 
@@ -206,8 +205,7 @@ NPC별 항목은 [NPC 파일](npcs.ko.md)에 있습니다.
 | `smp.join-notice` | everyone, op, off | everyone | 접속할 때 디스코드 안내를 채팅에 보여 줄 대상. op는 OP와 `piano.admin` 권한자 |
 | `smp.server-id` | 자동 생성 | | 자동으로 만들어지는 식별자. 바꾸지 않음 |
 
-400곡이 넘는 음악 MIDI를 Star Music Player에서 받습니다.
-디스코드: <https://discord.gg/zmVwZ4tj48>
+400곡이 넘는 음악 MIDI를 Star Music Player 디스코드(<https://discord.gg/zmVwZ4tj48>)에서 받습니다.
 
 ## 전체 구조
 

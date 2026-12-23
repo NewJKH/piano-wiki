@@ -11,12 +11,12 @@
 
 ## Plugin
 
-1. Put `Piano-0.23.6.jar` in the server's `plugins` folder.
+1. Put `Piano-0.23.7.jar` in the server's `plugins` folder.
 2. Start the server.
 
 ## Resource pack
 
-`Piano-resourcepack-0.23.6.zip` holds the piano screen, the keys, the instrument sounds and the piano model.
+`Piano-resourcepack-0.23.7.zip` holds the piano screen, the keys, the instrument sounds and the piano model.
 
 Distribute it in one of three ways.
 
@@ -27,8 +27,7 @@ Distribute it in one of three ways.
 | Manual | Put the zip in the client's `resourcepacks` folder and enable it in the options |
 
 !!! warning
-    Without the resource pack the keys are not visible.
-    No sound plays either.
+    Without the resource pack the keys are not visible and no sound plays.
 
 !!! warning
     The pack cannot be used together with another resource pack that changes the anvil screen.

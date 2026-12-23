@@ -3,8 +3,7 @@
 모든 명령어는 `/piano`로 시작합니다.
 `/piano`에는 권한 `piano.use`가 필요합니다.
 권한 칸은 그에 더해 확인하는 권한입니다.
-`<>`는 필수 값입니다.
-`[]`는 생략 가능한 값입니다.
+`<>`는 필수 값이고 `[]`는 생략 가능한 값입니다.
 알 수 없는 하위 명령어는 도움말을 보여 줍니다.
 
 `[플레이어]`에 다른 플레이어를 적으면 그 명령어의 권한 대신 `piano.others`를 확인합니다.
@@ -98,6 +97,6 @@
 | 명령어 | 권한 | 설명 |
 |---|---|---|
 | `/piano admin` | `piano.admin` | [관리 화면](admin-gui.ko.md) 열기. 게임 안에서만 가능 |
-| `/piano reload` | `piano.reload` | 설정 파일, 설치한 피아노, 무대 파일, NPC 파일 다시 읽기 |
+| `/piano reload` | `piano.reload` | `config.yml`, 설치한 피아노, 무대 파일, NPC 파일, 언어 파일, `songs` 폴더 다시 읽기 |
 | `/piano iaexport` | `piano.place` | 리소스팩을 ItemsAdder 폴더로 다시 내보내기 |
 | `/piano debug` | `piano.admin` | 입력과 이펙트를 콘솔에 기록하는 디버그 로그 켜기, 끄기 |

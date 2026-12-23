@@ -12,12 +12,10 @@ Sound made inside a stage is heard only by players inside it.
 
 ## Effects
 
-- Each note raises a light bar above its key position.
-- Low notes are on the player's left.
+- Each note raises a light bar above its key position, with low notes on the player's left.
 - A harder note makes a longer bar that rises higher.
 - A chord triggers the chord effect.
-- If a placed piano is inside the stage, the bars rise above that piano.
-- Without a piano the bars rise from the centre line of the stage floor.
+- The bars rise above a placed piano inside the stage, or from the centre line of the stage floor when there is none.
 
 ## Creating
 
@@ -35,11 +33,9 @@ If the two corners differ by less than 4 blocks in height, 8 blocks are added up
 /piano stage create <name> <radius>
 ```
 
-- The centre is the placed piano in view.
-- With no piano in view it is the nearest piano within 16 blocks.
+- The centre is the placed piano in view, or the nearest piano within 16 blocks when none is in view.
 - The radius is an integer from 2 to 64.
-- The box extends by the radius to the sides, front and back.
-- The height is the radius above the piano (at least 8).
+- The box extends by the radius to the sides, front and back, and by the radius (at least 8) above the piano.
 - `/piano stage create <name>` without pos1 and pos2 uses radius 8.
 
 ### Coordinates
@@ -122,18 +118,15 @@ The effect triggers when `chord-notes` notes arrive within `chord-ms`.
 | `wave` | Coloured dust crossing the stage along the key line |
 | `flash` | Flash |
 
-`intensity` raises the count of `firework` and `beam`.
-`intensity` also raises the particle amount of `wave` and `flash`.
+`intensity` raises the count of `firework` and `beam` and the particle amount of `wave` and `flash`.
 
 ## Sparkle amount
 
 `ambient-density` applies to both the `sparkle` chord effect and the ambient sparkles.
 
 - The amount is proportional to the stage volume.
-- At `ambient-density` 3 the ambient sparkles are about 1 per second per 100 blocks of volume.
-- A chord starts at twice that.
-- Chord sparkles last about 2 seconds.
-- They fade during the last second.
+- At `ambient-density` 3 the ambient sparkles are about 1 per second per 100 blocks of volume, and a chord starts at twice that.
+- Chord sparkles last about 2 seconds and fade during the last second.
 - Another chord during the sparkles only extends the time.
 - Sparkles appear only in air blocks inside the stage.
 - No sparkles are made when nobody is inside the stage.
@@ -172,9 +165,9 @@ A piano is not placed in a stage that has reached its limit.
 ## Light bar position
 
 - The position is set automatically when the stage is created.
-- `/piano stage anchor <name>` moves it to your position.
-- The left of your view direction is the low end.
+- `/piano stage anchor <name>` moves it to your position, with the low end on the left of your view direction.
 - Removing the piano the bars rose from sets the position again.
-- Deleting the `anchor` block in the stage file sets the position automatically again.
+- Deleting the `anchor` block in the stage file and running `/piano reload` sets the position automatically again.
 
 The stage file keys are in [stages](config/stages.en.md).
+Values edited in a stage file are read when the server starts and when `/piano reload` is run.
