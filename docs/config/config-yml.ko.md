@@ -203,6 +203,7 @@ NPC별 항목은 [NPC 파일](npcs.ko.md)에 있습니다.
 | 항목 | 값 | 기본 | 설명 |
 |---|---|---|---|
 | `smp.link` | true, false | true | Star Music Player 연결 켜기, 끄기 |
+| `smp.join-notice` | everyone, op, off | everyone | 접속할 때 디스코드 안내를 채팅에 보여 줄 대상. op는 OP와 `piano.admin` 권한자 |
 | `smp.server-id` | 자동 생성 | | 자동으로 만들어지는 식별자. 바꾸지 않음 |
 
 400곡이 넘는 음악 MIDI를 Star Music Player에서 받습니다.
@@ -279,4 +280,5 @@ update:
   notify-ops: true
 smp:
   link: true
+  join-notice: everyone
 ```

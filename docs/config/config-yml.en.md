@@ -203,6 +203,7 @@ The behaviour is in [Updates](../updates.en.md).
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `smp.link` | true, false | true | Turns the Star Music Player link on or off |
+| `smp.join-notice` | everyone, op, off | everyone | Who gets the Discord notice in chat on join. op means OPs and players with `piano.admin` |
 | `smp.server-id` | generated | | Identifier made automatically. Do not change it |
 
 Over 400 music MIDI files are available from Star Music Player.
@@ -279,4 +280,5 @@ update:
   notify-ops: true
 smp:
   link: true
+  join-notice: everyone
 ```
