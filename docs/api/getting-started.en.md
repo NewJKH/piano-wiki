@@ -23,7 +23,7 @@ Both keys make Piano enable before your plugin.
 ## Build setup
 
 There is no public Maven repository artifact.
-Put `Piano-0.23.7.jar` in the `libs/` folder of the project and reference it as compile-only.
+Put `Piano-0.23.8.jar` in the `libs/` folder of the project and reference it as compile-only.
 Do not include Piano classes in your plugin jar.
 
 === "Maven"
@@ -32,9 +32,9 @@ Do not include Piano classes in your plugin jar.
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.23.7</version>
+      <version>0.23.8</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.23.7.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.23.8.jar</systemPath>
     </dependency>
     ```
 
@@ -45,14 +45,14 @@ Do not include Piano classes in your plugin jar.
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.23.7.jar"))
+        compileOnly(files("libs/Piano-0.23.8.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.23.7.jar')
+        compileOnly files('libs/Piano-0.23.8.jar')
     }
     ```
 

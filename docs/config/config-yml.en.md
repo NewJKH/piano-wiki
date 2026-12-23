@@ -205,6 +205,10 @@ The behaviour is in [Updates](../updates.en.md).
 | `smp.join-notice` | everyone, op, off | everyone | Who gets the Discord notice in chat on join. op means OPs and players with `piano.admin` |
 | `smp.server-id` | generated | | Identifier made automatically. Do not change it |
 
+A player who joins gets the Star Music Player Discord notice once in chat, and only that player sees it.
+To turn the notice off, set `smp.join-notice` to `off` and run `/piano reload`.
+To show it only to OPs and players with `piano.admin`, set it to `op`.
+
 Over 400 music MIDI files are available from the Star Music Player Discord (<https://discord.gg/zmVwZ4tj48>).
 
 ## Full structure

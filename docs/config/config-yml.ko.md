@@ -205,6 +205,10 @@ NPC별 항목은 [NPC 파일](npcs.ko.md)에 있습니다.
 | `smp.join-notice` | everyone, op, off | everyone | 접속할 때 디스코드 안내를 채팅에 보여 줄 대상. op는 OP와 `piano.admin` 권한자 |
 | `smp.server-id` | 자동 생성 | | 자동으로 만들어지는 식별자. 바꾸지 않음 |
 
+접속한 플레이어의 채팅에 Star Music Player 디스코드 안내가 한 번 나오고 그 플레이어 본인에게만 보입니다.
+이 안내를 끄려면 `smp.join-notice`를 `off`로 바꾸고 `/piano reload`를 실행합니다.
+OP와 `piano.admin` 권한자에게만 보이게 하려면 `op`로 바꿉니다.
+
 400곡이 넘는 음악 MIDI를 Star Music Player 디스코드(<https://discord.gg/zmVwZ4tj48>)에서 받습니다.
 
 ## 전체 구조

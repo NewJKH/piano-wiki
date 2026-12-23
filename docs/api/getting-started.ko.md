@@ -23,7 +23,7 @@ softdepend: [Piano]
 ## 빌드 설정
 
 공개 Maven 저장소 아티팩트는 없습니다.
-`Piano-0.23.7.jar`를 프로젝트의 `libs/` 폴더에 두고 컴파일 전용으로 참조합니다.
+`Piano-0.23.8.jar`를 프로젝트의 `libs/` 폴더에 두고 컴파일 전용으로 참조합니다.
 Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
 
 === "Maven"
@@ -32,9 +32,9 @@ Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.23.7</version>
+      <version>0.23.8</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.23.7.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.23.8.jar</systemPath>
     </dependency>
     ```
 
@@ -45,14 +45,14 @@ Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.23.7.jar"))
+        compileOnly(files("libs/Piano-0.23.8.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.23.7.jar')
+        compileOnly files('libs/Piano-0.23.8.jar')
     }
     ```
 

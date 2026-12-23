@@ -11,12 +11,12 @@
 
 ## Plugin
 
-1. Put `Piano-0.23.7.jar` in the server's `plugins` folder.
+1. Put `Piano-0.23.8.jar` in the server's `plugins` folder.
 2. Start the server.
 
 ## Resource pack
 
-`Piano-resourcepack-0.23.7.zip` holds the piano screen, the keys, the instrument sounds and the piano model.
+`Piano-resourcepack-0.23.8.zip` holds the piano screen, the keys, the instrument sounds and the piano model.
 
 Distribute it in one of three ways.
 
