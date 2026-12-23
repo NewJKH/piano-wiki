@@ -106,6 +106,7 @@ The options of each stage are in [Stage files](stages.en.md).
 | `resource-pack.mode` | auto, send, itemsadder, nexo, oraxen, off | auto | How the resource pack reaches the players |
 | `resource-pack.host` | true, false | true | With `send`, serves the pack from the web server inside the plugin |
 | `resource-pack.port` | port | 8163 | Port of the pack web server |
+| `resource-pack.bind` | address | empty | Address the pack web server listens on. Empty follows `server-ip`, then every address |
 | `resource-pack.public-address` | auto, domain, IP | auto | Address the players download the pack from |
 | `resource-pack.url` | address | '' | External pack address, the web server is not started when set |
 | `resource-pack.url-sha1` | SHA-1 | '' | SHA-1 of the external pack file |

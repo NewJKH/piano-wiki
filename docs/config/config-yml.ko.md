@@ -106,6 +106,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `resource-pack.mode` | auto, send, itemsadder, nexo, oraxen, off | auto | 리소스팩을 플레이어에게 보내는 방식 |
 | `resource-pack.host` | true, false | true | `send`일 때 플러그인 내장 웹 서버로 리소스팩을 배포 |
 | `resource-pack.port` | 포트 | 8163 | 내장 웹 서버 포트 |
+| `resource-pack.bind` | 주소 | 비움 | 내장 웹 서버가 여는 주소. 비우면 `server-ip`, 그것도 비면 모든 주소 |
 | `resource-pack.public-address` | auto, 도메인, IP | auto | 플레이어가 리소스팩을 내려받는 주소 |
 | `resource-pack.url` | 주소 | '' | 외부 리소스팩 주소, 적으면 내장 웹 서버를 켜지 않음 |
 | `resource-pack.url-sha1` | SHA-1 | '' | 외부 리소스팩 파일의 SHA-1 |

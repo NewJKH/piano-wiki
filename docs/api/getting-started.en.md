@@ -16,7 +16,7 @@ softdepend: [Piano]
 
 ## Build setup
 
-Piano is not in a Maven repository. Put `Piano-0.26.0.jar` in the project's `libs/` folder and add it as a compile-only dependency. Piano classes are not included in the built jar.
+Piano is not in a Maven repository. Put `Piano-0.26.3.jar` in the project's `libs/` folder and add it as a compile-only dependency. Piano classes are not included in the built jar.
 
 === "Maven"
 
@@ -24,9 +24,9 @@ Piano is not in a Maven repository. Put `Piano-0.26.0.jar` in the project's `lib
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.26.0</version>
+      <version>0.26.3</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.26.0.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.26.3.jar</systemPath>
     </dependency>
     ```
 
@@ -35,14 +35,14 @@ Piano is not in a Maven repository. Put `Piano-0.26.0.jar` in the project's `lib
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.26.0.jar"))
+        compileOnly(files("libs/Piano-0.26.3.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.26.0.jar')
+        compileOnly files('libs/Piano-0.26.3.jar')
     }
     ```
 
