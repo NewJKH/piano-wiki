@@ -1,14 +1,14 @@
 # API 시작하기
 
-API 패키지는 `piano.api`이고 이벤트 패키지는 `piano.api.event`입니다.
+API는 `piano.api` 패키지, 이벤트는 `piano.api.event` 패키지에 있습니다.
 현재 `PianoAPI.API_VERSION`은 `4`입니다.
 
 ## plugin.yml
 
-| 키 | 쓰는 경우 |
+| 키 | 용도 |
 |---|---|
-| `depend` | Piano가 반드시 있어야 함 |
-| `softdepend` | Piano 없이도 동작함 |
+| `depend` | Piano가 꼭 있어야 하는 플러그인 |
+| `softdepend` | Piano가 없어도 돌아가는 플러그인 |
 
 ```yaml
 depend: [Piano]
@@ -18,13 +18,13 @@ depend: [Piano]
 softdepend: [Piano]
 ```
 
-두 키 모두 Piano를 내 플러그인보다 먼저 켭니다.
+`depend`, `softdepend` 둘 다 Piano가 먼저 로드됩니다.
 
 ## 빌드 설정
 
-공개 Maven 저장소 아티팩트는 없습니다.
-`Piano-0.24.0.jar`를 프로젝트의 `libs/` 폴더에 두고 컴파일 전용으로 참조합니다.
-Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
+Maven 저장소에는 올라가 있지 않습니다.
+`Piano-0.24.0.jar`를 프로젝트 `libs/` 폴더에 넣고 컴파일 전용 의존성으로 추가합니다.
+Piano 클래스는 내 플러그인 jar에 포함하지 않습니다.
 
 === "Maven"
 
@@ -38,7 +38,7 @@ Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
     </dependency>
     ```
 
-    `system` 범위의 의존성은 결과 jar에 들어가지 않습니다.
+    `system` 스코프 의존성은 빌드된 jar에 포함되지 않습니다.
 
 === "Gradle"
 
@@ -56,9 +56,9 @@ Piano 클래스를 내 플러그인 jar에 넣지 않습니다.
     }
     ```
 
-## API 얻기
+## API 가져오기
 
-Piano는 켜질 때 `PianoAPI`를 Bukkit 서비스로 등록합니다.
+Piano가 로드되면 `PianoAPI`가 Bukkit 서비스로 등록됩니다.
 
 ```java
 import org.bukkit.Bukkit;
@@ -71,20 +71,20 @@ if (piano == null) {
 }
 ```
 
-정적 메서드 `PianoAPI.get()`도 같은 값을 돌려줍니다.
+`PianoAPI.get()` 정적 메서드로 가져와도 같은 인스턴스입니다.
 
 ```java
 PianoAPI piano = PianoAPI.get();   // Piano가 켜져 있지 않으면 null
 ```
 
-- `softdepend`로 쓰면 `null`을 처리합니다.
-- 내 플러그인의 `onEnable` 이후에 얻습니다.
-- Piano가 꺼지면 서비스 등록이 풀리므로 참조는 필요할 때 다시 얻습니다.
+- `softdepend`라면 널(null) 체크가 필요합니다.
+- API는 내 플러그인의 `onEnable` 이후에 가져옵니다.
+- Piano가 꺼지면 서비스 등록도 풀리므로 참조는 쓸 때마다 다시 가져옵니다.
 
 ## 버전 확인
 
-`apiVersion()`은 서버에 설치된 Piano의 API 버전을 돌려줍니다.
-`PianoAPI.API_VERSION`은 컴파일에 쓴 jar의 값입니다.
+`apiVersion()`은 서버에 설치된 Piano의 API 버전입니다.
+`PianoAPI.API_VERSION`은 컴파일할 때 쓴 jar의 API 버전입니다.
 
 ```java
 PianoAPI piano = Bukkit.getServicesManager().load(PianoAPI.class);
@@ -93,7 +93,7 @@ if (piano != null && piano.apiVersion() >= 4) {
 }
 ```
 
-| 버전 | 추가된 것 |
+| 버전 | 추가된 기능 |
 |---|---|
 | 1 | 악기, 곡, 음 하나 내기, 자동 연주, 피아노 화면, 이벤트 |
 | 2 | `PianoNPC`, `npcs()`, `npc()`, `createNpc()`, `playTogether()`, `PianoNoteEvent.Source.NPC`, `PianoNoteEvent.getNpc()` |
@@ -102,17 +102,17 @@ if (piano != null && piano.apiVersion() >= 4) {
 
 ## 호환 규칙
 
-- 메서드와 이벤트는 추가만 됩니다.
-- `API_VERSION`은 추가가 있을 때 올라가고 내려가지 않습니다.
-- 버전 1보다 새로운 기능은 `apiVersion()`을 확인한 뒤 씁니다.
-- 설치된 Piano에 없는 메서드를 부르면 오류가 납니다.
+- 메서드와 이벤트는 추가만 합니다.
+- `API_VERSION`은 기능이 추가될 때만 올라가고 내려가지 않습니다.
+- 버전 2 이상에서 추가된 기능은 `apiVersion()`을 확인하고 씁니다.
+- 서버의 Piano에 없는 메서드를 호출하면 에러가 납니다.
 
 ## 스레드 규칙
 
 !!! warning
-    `PianoNPC`와 `PianoStage`의 메서드를 포함한 모든 메서드는 서버 메인 스레드에서만 호출합니다.
+    API 메서드는 `PianoNPC`, `PianoStage` 메서드까지 전부 메인 스레드에서만 호출해야 합니다.
 
-비동기 작업 안에서는 메인 스레드로 넘깁니다.
+비동기 태스크에서는 메인 스레드로 넘겨서 호출합니다.
 
 ```java
 Bukkit.getScheduler().runTask(plugin, () -> {

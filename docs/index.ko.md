@@ -14,10 +14,10 @@ Piano는 Paper 서버용 플러그인입니다.
 |---|---|
 | 건반 | 모루 화면에서 88건반(A0~C8) 연주 |
 | 악기 | 13종 |
-| 화음 이펙트 | 화음을 치면 나오는 입자 이펙트 |
+| 화음 이펙트 | 화음을 치면 나오는 파티클 |
 | 자동 연주 | `songs` 폴더의 MIDI 파일 재생 |
-| 무대 | 상자 영역 안의 빛 막대와 화음 이펙트 |
-| NPC 연주자 | 사람 모양 NPC의 곡 연주 |
+| 무대 | 지정한 영역 안에서 나오는 빛 막대와 화음 이펙트 |
+| NPC 연주자 | 사람 모양 NPC가 곡을 연주 |
 | 관리자 GUI | `/piano admin` |
 | 언어 | 4개 (`ko_kr`, `en_us`, `ja_jp`, `zh_cn`) |
 | 개발자 API | `piano.api` 패키지 |
@@ -50,6 +50,6 @@ Piano는 Paper 서버용 플러그인입니다.
 
 ## Star Music Player
 
-Star Music Player에서 MIDI 곡을 400개 넘게 받습니다.
+Star Music Player에서 400개가 넘는 MIDI 곡을 받습니다.
 
 [Discord](https://discord.gg/zmVwZ4tj48)

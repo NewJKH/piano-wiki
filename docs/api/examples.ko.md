@@ -1,8 +1,8 @@
 # 예제
 
-예제는 `plugin.yml`에 `depend: [Piano]`를 적은 플러그인입니다.
-빌드 설정은 [API 시작하기](getting-started.ko.md)에 있습니다.
-명령어를 쓰는 예제는 `plugin.yml`에 그 명령어를 등록합니다.
+예제는 전부 `plugin.yml`에 `depend: [Piano]`를 넣은 플러그인 기준입니다.
+빌드 설정은 [API 시작하기](getting-started.ko.md) 문서에 있습니다.
+명령어가 나오는 예제는 `plugin.yml`에 그 명령어를 등록해야 합니다.
 
 ```yaml
 name: PianoExamples
@@ -17,7 +17,7 @@ commands:
 
 ## 음 하나 내기
 
-`/pianonote`를 입력한 플레이어의 위치에서 도, 미, 솔을 차례로 냅니다.
+`/pianonote`를 입력하면 플레이어 위치에서 도, 미, 솔이 차례로 납니다.
 
 ```java
 package example;
@@ -50,7 +50,7 @@ public final class NoteExample extends JavaPlugin {
 
 ## 플레이어에게 곡 재생하기
 
-`/playsong`을 입력한 플레이어에게 `twinkle`을 재생합니다.
+`/playsong`을 입력하면 그 플레이어에게 `twinkle`이 재생됩니다.
 
 ```java
 package example;
@@ -88,7 +88,7 @@ public final class SongExample extends JavaPlugin {
 
 ## NPC를 만들어 연주시키기
 
-`/makenpc`를 입력한 자리에 NPC `pianist`를 만들고 `twinkle`을 반복 연주시킵니다.
+`/makenpc`를 입력하면 그 자리에 `pianist` NPC가 생기고 `twinkle`을 반복 연주합니다.
 
 ```java
 package example;
@@ -133,7 +133,7 @@ public final class NpcExample extends JavaPlugin {
 
 ## 무대를 만들고 옵션 바꾸기
 
-`/makestage`를 입력한 플레이어 둘레에 무대 `main`을 만들고 옵션을 바꿉니다.
+`/makestage`를 입력하면 플레이어 주변에 `main` 무대가 생기고 옵션이 바뀝니다.
 
 ```java
 package example;
@@ -186,7 +186,7 @@ public final class StageExample extends JavaPlugin {
 
 ## 무대 화음 이벤트 가로채기
 
-무대 `main`의 화음 이펙트를 막고 무대 안의 플레이어에게 액션바 글자를 보여 줍니다.
+`main` 무대의 화음 이펙트를 취소하고 무대 안 플레이어에게 액션바 메시지를 띄웁니다.
 
 ```java
 package example;
@@ -223,8 +223,8 @@ public final class ChordListener extends JavaPlugin implements Listener {
 
 ## NPC 겉모습 바꾸기
 
-`/npclook on`은 NPC `pianist`를 발광시키고 이름표를 바꿉니다.
-`/npclook off`는 값을 `npc.defaults`로 되돌립니다.
+`/npclook on`을 입력하면 `pianist` NPC에 발광이 켜지고 이름표가 바뀝니다.
+`/npclook off`를 입력하면 값이 `npc.defaults`로 돌아갑니다.
 
 ```java
 package example;

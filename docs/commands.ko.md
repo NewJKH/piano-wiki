@@ -1,10 +1,10 @@
 # 명령어
 
 모든 명령어는 `/piano`로 시작합니다.
-`/piano`에는 권한 `piano.use`가 필요합니다.
-권한 칸은 그에 더해 확인하는 권한입니다.
+`/piano`를 쓰려면 `piano.use` 권한이 필요합니다.
+표의 권한 칸은 `piano.use`에 더해 추가로 확인하는 권한입니다.
 `<>`는 필수 값이고 `[]`는 생략 가능한 값입니다.
-알 수 없는 하위 명령어는 도움말을 보여 줍니다.
+없는 하위 명령어를 입력하면 도움말이 나옵니다.
 
 `[플레이어]`에 다른 플레이어를 적으면 그 명령어의 권한 대신 `piano.others`를 확인합니다.
 규칙은 [권한](permissions.ko.md)에 있습니다.
@@ -81,7 +81,7 @@
 | `/piano stage pos1` | `piano.stage` | 내 위치를 첫 모서리로 지정 |
 | `/piano stage pos2` | `piano.stage` | 내 위치를 둘째 모서리로 지정 |
 | `/piano stage create <이름>` | `piano.stage` | pos1과 pos2로 무대 생성 |
-| `/piano stage create <이름> <반경>` | `piano.stage` | 바라보는 설치 피아노 또는 가장 가까운 설치 피아노 둘레로 생성. 반경 2~64 |
+| `/piano stage create <이름> <반경>` | `piano.stage` | 바라보는 설치 피아노 또는 가장 가까운 설치 피아노 주변으로 생성. 반경 2~64 |
 | `/piano stage create <이름> <월드> <x1> <y1> <z1> <x2> <y2> <z2>` | `piano.stage` | 좌표로 생성. 콘솔 가능 |
 | `/piano stage list` | `piano.stage` | 목록 |
 | `/piano stage info <이름>` | `piano.stage` | 범위, 피아노 수, 모든 옵션 값 |
