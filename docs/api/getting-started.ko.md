@@ -16,7 +16,7 @@ softdepend: [Piano]
 
 ## 빌드 설정
 
-Piano는 Maven 저장소에 없습니다. `Piano-0.26.12.jar`를 프로젝트 `libs/` 폴더에 넣고 컴파일 전용 의존성으로 추가하며, Piano 클래스는 빌드된 jar에 들어가지 않습니다.
+Piano는 Maven 저장소에 없습니다. `Piano-0.27.0.jar`를 프로젝트 `libs/` 폴더에 넣고 컴파일 전용 의존성으로 추가하며, Piano 클래스는 빌드된 jar에 들어가지 않습니다.
 
 === "Maven"
 
@@ -24,9 +24,9 @@ Piano는 Maven 저장소에 없습니다. `Piano-0.26.12.jar`를 프로젝트 `l
     <dependency>
       <groupId>piano</groupId>
       <artifactId>Piano</artifactId>
-      <version>0.26.12</version>
+      <version>0.27.0</version>
       <scope>system</scope>
-      <systemPath>${project.basedir}/libs/Piano-0.26.12.jar</systemPath>
+      <systemPath>${project.basedir}/libs/Piano-0.27.0.jar</systemPath>
     </dependency>
     ```
 
@@ -35,14 +35,14 @@ Piano는 Maven 저장소에 없습니다. `Piano-0.26.12.jar`를 프로젝트 `l
     ```kotlin
     // build.gradle.kts
     dependencies {
-        compileOnly(files("libs/Piano-0.26.12.jar"))
+        compileOnly(files("libs/Piano-0.27.0.jar"))
     }
     ```
 
     ```groovy
     // build.gradle
     dependencies {
-        compileOnly files('libs/Piano-0.26.12.jar')
+        compileOnly files('libs/Piano-0.27.0.jar')
     }
     ```
 

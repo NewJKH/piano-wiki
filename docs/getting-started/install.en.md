@@ -7,7 +7,8 @@
 | Server | Paper 1.21.4 to 26.4.1 |
 | Java | 21 or later |
 | Client | Same version as the server, no mod |
-| Plugin dependencies | None (ItemsAdder is optional) |
+| Plugin dependencies | None (ItemsAdder and PacketEvents are optional) |
+| PacketEvents | When installed, stage bars are sent as packets only. Paper 26.4.1 needs 2.15.2 or later (a development build for now). With a version that does not fit, the plugin works as without it |
 
 ## Supported versions
 
@@ -24,12 +25,12 @@ The client screen and sound on versions other than 26.4.1 are not verified.
 
 ## Plugin
 
-1. Put `Piano-0.26.12.jar` in the server's `plugins` folder.
+1. Put `Piano-0.27.0.jar` in the server's `plugins` folder.
 2. Start the server.
 
 ## Resource pack
 
-The piano screen, the keys, the instrument sounds and the piano model are in the resource pack `Piano-resourcepack-0.26.12.zip`. The pack is also inside the plugin jar, and the plugin sends it to the players.
+The piano screen, the keys, the instrument sounds and the piano model are in the resource pack `Piano-resourcepack-0.27.0.zip`. The pack is also inside the plugin jar, and the plugin sends it to the players.
 
 `resource-pack.mode` sets how the pack is delivered. The default `auto` checks for ItemsAdder, Nexo and Oraxen in that order and merges into the pack of the installed one, and works as `send` when none is installed.
 

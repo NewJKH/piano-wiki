@@ -28,6 +28,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | 항목 | 값 | 기본 | 설명 |
 |---|---|---|---|
 | `play.default-sound` | grand, classic, felt, electric, harp, guitar, xylophone, musicbox, handpan, vibraphone, marimba, kalimba, pad | grand | 악기를 고른 적 없는 플레이어에게 적용되는 기본 악기 |
+| `play.fast-input` | true, false | true | 키 입력을 서버 틱을 기다리지 않고 패킷에서 바로 처리. 문제가 있으면 false |
 | `play.default-effect` | none, range, random, cherry, note, sparkle, snow, heart, firefly | range | 이펙트를 고른 적 없는 플레이어에게 적용되는 기본 이펙트. range는 음역별 이펙트 |
 
 ## effect
@@ -76,6 +77,7 @@ config.yml: <항목> 값 '…'이(가) 맞지 않아 '…'(으)로 둡니다.
 | `stage.max-bars` | 10~1000 | 150 | 무대 하나에 동시에 떠 있는 빛 막대 최대 개수 |
 | `stage.max-ambient` | 100~5000 | 1200 | 무대 하나가 1초에 만드는 반짝임 최대 개수 |
 | `stage.max-ambient-per-player` | 숫자 | 300 | 플레이어 한 명에게 1초에 보내는 반짝임 최대 개수 |
+| `stage.packet-bars` | true, false | true | PacketEvents가 설치되어 있으면 막대를 패킷으로만 전송 |
 
 무대별 옵션은 [무대 파일](stages.ko.md)에 있습니다.
 
@@ -165,6 +167,7 @@ general:
   language: auto
 play:
   default-sound: grand
+  fast-input: true
   default-effect: range
 effect:
   notes: 3
@@ -194,6 +197,7 @@ stage:
   default-max-pianos: 0
   max-bars: 150
   max-ambient: 1200
+  packet-bars: true
 npc:
   seat-offset: 0.0
   invulnerable: true

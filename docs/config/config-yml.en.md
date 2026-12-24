@@ -28,6 +28,7 @@ The language rules are in [Language files](lang.en.md).
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `play.default-sound` | grand, classic, felt, electric, harp, guitar, xylophone, musicbox, handpan, vibraphone, marimba, kalimba, pad | grand | Instrument for players who have never chosen one |
+| `play.fast-input` | true, false | true | Keys are handled from the packet without waiting for the server tick. Set false if it causes trouble |
 | `play.default-effect` | none, range, random, cherry, note, sparkle, snow, heart, firefly | range | Effect for players who have never chosen one. range means by pitch range |
 
 ## effect
@@ -76,6 +77,7 @@ The effect for chords played outside a stage. With `random` in `effect.low`, `ef
 | `stage.max-bars` | 10~1000 | 150 | Upper limit of light bars in the air at once on one stage |
 | `stage.max-ambient` | 100~5000 | 1200 | Upper limit of sparkles one stage makes per second |
 | `stage.max-ambient-per-player` | number | 300 | Upper limit of sparkles sent to one player per second |
+| `stage.packet-bars` | true, false | true | With PacketEvents installed, bars are sent as packets only |
 
 The options of each stage are in [Stage files](stages.en.md).
 
@@ -165,6 +167,7 @@ general:
   language: auto
 play:
   default-sound: grand
+  fast-input: true
   default-effect: range
 effect:
   notes: 3
@@ -194,6 +197,7 @@ stage:
   default-max-pianos: 0
   max-bars: 150
   max-ambient: 1200
+  packet-bars: true
 npc:
   seat-offset: 0.0
   invulnerable: true
