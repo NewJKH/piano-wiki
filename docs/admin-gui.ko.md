@@ -194,7 +194,6 @@ NPC 기본값은 모든 NPC에 바로 반영되며, 권한은 접속 중인 플�
 | `piano.camera` |
 | `piano.camera-radius` |
 | `piano.camera-height` |
-| `piano.camera-seconds` |
 | `resource-pack.mode` |
 | `resource-pack.host` |
 | `resource-pack.port` |

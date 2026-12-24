@@ -17,6 +17,7 @@ The piano screen opens with `/piano` or a right-click with the piano item, on a 
 | `-` / `=` | Octave down / up (−2 to +1), stays set |
 | Space | Sustain on / off |
 | `[` / `]` | Previous / next instrument |
+| `\` | Next view (placed piano) |
 
 ## Keys and notes
 
@@ -106,7 +107,7 @@ The three plates at the top show the sustain state, the instrument and the effec
 
 ## Seat and view
 
-Right-clicking a placed piano seats the character at the keys, and the view leaves the character and slowly circles the piano. Closing the screen stands the character up and returns the view. `/piano`, the piano item and marked anvils do not seat the player. Seat and view are turned on and off with `piano.sit` and `piano.camera` in [config.yml](config/config-yml.en.md).
+Right-clicking a placed piano seats the character at the keys, and the view leaves the character and stays in one spot. The `\` key goes through over the shoulder, left, right, top, from across and the player's own view, and the chosen view is remembered per player. Closing the screen stands the character up and returns the view. `/piano`, the piano item and marked anvils do not seat the player. Seat and view are turned on and off with `piano.sit`, `piano.camera` and `piano.views` in [config.yml](config/config-yml.en.md).
 
 ## Piano lock
 

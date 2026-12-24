@@ -194,7 +194,6 @@ These keys are not on the settings screen. They are edited in `config.yml` and a
 | `piano.camera` |
 | `piano.camera-radius` |
 | `piano.camera-height` |
-| `piano.camera-seconds` |
 | `resource-pack.mode` |
 | `resource-pack.host` |
 | `resource-pack.port` |
