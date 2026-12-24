@@ -22,16 +22,14 @@ The jar and the resource pack zip are the same files on every version.
 
 The client screen and sound on versions other than 26.4.1 are not verified.
 
-With the resource pack, clients on 1.21.4–1.21.10, 26.1.x and 26.4.x draw no dark background behind any container screen, chests included. Other versions keep the dark background.
-
 ## Plugin
 
-1. Put `Piano-0.26.11.jar` in the server's `plugins` folder.
+1. Put `Piano-0.26.12.jar` in the server's `plugins` folder.
 2. Start the server.
 
 ## Resource pack
 
-The piano screen, the keys, the instrument sounds and the piano model are in the resource pack `Piano-resourcepack-0.26.11.zip`. The pack is also inside the plugin jar, and the plugin sends it to the players.
+The piano screen, the keys, the instrument sounds and the piano model are in the resource pack `Piano-resourcepack-0.26.12.zip`. The pack is also inside the plugin jar, and the plugin sends it to the players.
 
 `resource-pack.mode` sets how the pack is delivered. The default `auto` checks for ItemsAdder, Nexo and Oraxen in that order and merges into the pack of the installed one, and works as `send` when none is installed.
 
